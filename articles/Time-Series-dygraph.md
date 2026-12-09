@@ -1,4 +1,7 @@
-# Time-Series-dygraph
+# 
+
+consu— title: “Time-Series-dygraph” output: rmarkdown::html_vignette
+vignette: \> % % % —
 
 ``` r
 
@@ -518,7 +521,7 @@ To use graduated colors instead of the defaults chosen by the package:
 suppressPackageStartupMessages(require(RColorBrewer))
 newcolors <- mycolors |> mutate(value = rev(RColorBrewer::brewer.pal(8,"GnBu"))[1:4])
 fg_update_aes(newcolors, persist=TRUE )
-#> Saved aesthetic updates to /home/runner/.cache/R/FinanceGraphs/fg_aes.RD
+#> Saved all aesthetic updates to /home/runner/.cache/R/FinanceGraphs/fg_aes.RD
 fg_get_aes("lines",n_max=4)
 #>    category variable  type   value const used                     helpstr
 #> 1:    lines      D01 color #08589E        all Low cardinality line colors
@@ -542,7 +545,7 @@ as in the next example
 ``` r
 
 fg_update_line_colors(c("gray30","gray30","red","gray30"))
-#> Saved aesthetic updates to /home/runner/.cache/R/FinanceGraphs/fg_aes.RD
+#> Saved all aesthetic updates to /home/runner/.cache/R/FinanceGraphs/fg_aes.RD
 fgts_dygraph(eqtypx, title="Stock Prices, line colors", annotations="last,label",rebase=",100",bg_opts="grid,none")
 ```
 
@@ -581,11 +584,10 @@ Entire new categories can be added. Here are a few examples:
 
 #### Recession Indicators
 
-Adding recession indicators from
-[FRED](https://fred.stlouisfed.org/series/RECPROUSM156N). FRED has a
-monthly probability of recession indicator. Mapping that indicator to a
-yes/no series using a 7pct threhold, we can add recession events using
-the event helper
+Adding recession indicators from FRED (See fred.stlouisfed.org) series
+`RECPROUSM156N`. FRED has a monthly probability of recession indicator.
+Mapping that indicator to a yes/no series using a 7pct threhold, we can
+add recession events using the event helper
 [`fg_signal_to_events()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_signal_to_events.md):
 
 ``` r

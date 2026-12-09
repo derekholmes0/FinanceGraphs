@@ -55,6 +55,9 @@
 - [`fg_prophet()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_prophet.md)
   : Add forecasts from the prophet package
 
+- [`fg_retracegraph()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_retracegraph.md)
+  : Retracement Graphs
+
 - [`fg_scatplot()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_scatplot.md)
   : Flexible and easy scatterplot generator, with time specific
   enhancements
@@ -85,6 +88,7 @@
 
 - [`fg_get_aes()`](https://derekholmes0.github.io/FinanceGraphs/reference/get_constants.md)
   [`fg_get_aesstring()`](https://derekholmes0.github.io/FinanceGraphs/reference/get_constants.md)
+  [`fg_get_aesvalue()`](https://derekholmes0.github.io/FinanceGraphs/reference/get_constants.md)
   [`fg_display_colors()`](https://derekholmes0.github.io/FinanceGraphs/reference/get_constants.md)
   [`fg_print_aes_list()`](https://derekholmes0.github.io/FinanceGraphs/reference/get_constants.md)
   [`fg_get_datemap()`](https://derekholmes0.github.io/FinanceGraphs/reference/get_constants.md)

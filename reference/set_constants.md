@@ -106,7 +106,7 @@ head(oldcolors <- fg_get_aes("lines"),3)
 # then change as needed.  For example, to make the second line blue, and the 4th line red,
 oldcolors[c(2,3),"value"] <- c("blue","tomato")
 fg_update_aes( oldcolors )
-#> Saved aesthetic updates to /home/runner/.cache/R/FinanceGraphs/fg_aes.RD
+#> Saved all aesthetic updates to /home/runner/.cache/R/FinanceGraphs/fg_aes.RD
 head( fg_get_aes("lines"),3)
 #> Key: <type, category, variable>
 #>    category variable   type  value  const   used                     helpstr
@@ -118,7 +118,7 @@ head( fg_get_aes("lines"),3)
 newcolors <- data.frame(category=rep("mylines",3),variable=c("D01","D02","D03"),
                 value=c("red","black","green"))
 fg_update_aes( newcolors, aestype="color")
-#> Saved aesthetic updates to /home/runner/.cache/R/FinanceGraphs/fg_aes.RD
+#> Saved all aesthetic updates to /home/runner/.cache/R/FinanceGraphs/fg_aes.RD
 fg_get_aesstring("mylines")
 #> [1] "red"   "black" "green"
 #Theme replacement

@@ -110,14 +110,14 @@ Same form as `xin`, i.e. a `data.table` or `data.frame`
 
 ``` r
 gendtstr("-3m::")
-#> [1] "2026-08-25::2026-11-25"
+#> [1] "2026-09-09::2026-12-09"
 gendtstr("-2y::-3m",today=as.Date("2025-03-15"))
 #> [1] "2023-03-15::2024-12-15"
 narrowbydtstr(eqtypx,"-2m::-1m")
 #> Key: <date>
 #> Empty data.table (0 rows and 5 cols): date,EEM,IBM,QQQ,TLT
 extenddtstr("-2m::-1m")
-#> [1] "2026-09-25::2026-10-25"
+#> [1] "2026-10-09::2026-11-09"
 extenddtstr("-2m::-1m",begchg=-10,endchg=5)
-#> [1] "2026-09-15::2026-10-30"
+#> [1] "2026-09-29::2026-11-14"
 ```

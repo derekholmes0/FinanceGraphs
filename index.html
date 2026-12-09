@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">FinanceGraphs</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.24</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,7 +36,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="articles/FinanceGraphs-customization.html">FinanceGraphs-Customization</a></li>
-    <li><a class="dropdown-item" href="articles/Time-Series-dygraph.html">Time-Series-dygraph</a></li>
+    <li><a class="dropdown-item" href="articles/Time-Series-dygraph.html">UNKNOWN TITLE</a></li>
     <li><a class="dropdown-item" href="articles/Time-Series-scatterplot.html">Time-Series-scatterplot</a></li>
   </ul>
 </li>
@@ -224,7 +224,7 @@ See <a href="https://derekholmes0.github.io/FinanceGraphs/articles/Time-Series-d
 <span><span class="co">#&gt; 1:    lines      D01 color black        all Low cardinality line colors</span></span>
 <span><span class="co">#&gt; 2:    lines      D02 color   red        all Low cardinality line colors</span></span>
 <span><span class="fu"><a href="reference/set_constants.html">fg_update_line_colors</a></span><span class="op">(</span> <span class="fu"><a href="https://rdrr.io/r/base/rev.html" class="external-link">rev</a></span><span class="op">(</span><span class="fu">RColorBrewer</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/RColorBrewer/man/ColorBrewer.html" class="external-link">brewer.pal</a></span><span class="op">(</span><span class="fl">8</span>,<span class="st">"GnBu"</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span> <span class="op">)</span></span>
-<span><span class="co">#&gt; Saved aesthetic updates to C:\Users\DFH\AppData\Local/R/cache/R/FinanceGraphs/fg_aes.RD</span></span>
+<span><span class="co">#&gt; Saved all aesthetic updates to C:\Users\DFH\AppData\Local/R/cache/R/FinanceGraphs/fg_aes.RD</span></span>
 <span><span class="fu"><a href="reference/get_constants.html">fg_get_aes</a></span><span class="op">(</span><span class="st">"lines"</span>,n_max<span class="op">=</span><span class="fl">3</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    category variable  type   value const used                     helpstr</span></span>
 <span><span class="co">#&gt; 1:    lines      D01 color #08589E        all Low cardinality line colors</span></span>
@@ -323,6 +323,17 @@ See <a href="https://derekholmes0.github.io/FinanceGraphs/articles/Time-Series-d
 <code class="sourceCode R"><span><span class="fu"><a href="reference/fg_eventStudy.html">fg_eventStudy</a></span><span class="op">(</span><span class="va">yc_CMSUST</span>,<span class="va">dtset</span>,output<span class="op">=</span><span class="st">"scatter"</span>,nbd_back<span class="op">=</span><span class="fl">5</span>,nbd_fwd<span class="op">=</span><span class="fl">6</span>,</span>
 <span>                title<span class="op">=</span><span class="st">"Constant Maturity UST tenors around Fed Cuts at 5 days"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-EventStudies2-1.png" alt="Scatter plot of moves before and after Fed Rate Cuts" width="100%"></p>
+</div>
+<div class="section level2">
+<h2 id="retracement-graphs-new-122026">Retracement Graphs (New 12/2026)<a class="anchor" aria-label="anchor" href="#retracement-graphs-new-122026"></a>
+</h2>
+<p>What’s lagged? What’s outperformed? A retracement graph easily identifies outliers when they are generally correlated to each other. Given a set of assets and a time frame that identifies (e.g.) a peak and a trough in markets, the idea is to see what the range of each asset was from the start of the period until now. Starting with the relative returns from a start date, and end date, and a subsequent date, the <code><a href="reference/fg_retracegraph.html">fg_retracegraph()</a></code> function will plot those <strong>and</strong> a fraction that shows where the current level is as a percentage of the ranges. Taking individual ranges for each asset automatically controls for relative variances and wildly different base levels.</p>
+<p>There are several options for visualizing these returns, but the prototypical one is to create a bar graph with the worst and best returns (per asset) from a starting point and place the current level within that interval. This concept can be applied to any time series (including rates or spreads using the <code>denomninator="nom"</code> option). Applying the concept to FX (example), one can identify a large rally in the COP during the first three quarters of 2023, with the currency bouncing off a low on 2022-11-22 and putting in a peak on 2023-09-25. For a comparative analysis a year after that fact, we can plot returns for that and other currencies relative to the low (starting point) for the worst levels, the best levels and current levels. We can also add in arrows for the movement between those dates for each asset, as well as a <strong>retracement percentage</strong>, which is the percentile of the current level relative to the extremes.</p>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/fg_retracegraph.html">fg_retracegraph</a></span><span class="op">(</span><span class="va">nomfxdta</span>,<span class="st">"2022-11-22::2023-09-25"</span>,plottype<span class="op">=</span><span class="st">"all,explain,dates,retracevalues,"</span>,sorton<span class="op">=</span><span class="st">"retrace"</span>,lastdate<span class="op">=</span><span class="st">"2024-08-04"</span>,</span>
+<span>                title<span class="op">=</span><span class="st">"FX"</span>,denominator<span class="op">=</span><span class="st">"start"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-Retracement-1.png" alt="FX Retracement" width="100%"></p>
+<p>The graph easily shows us that the COP is still the outperformer, while the BRL (up to that analysis date of 2024-08-04) has severely lagged. Details are in the documentation for the function. There are several options that add annotations to help understand the graph.</p>
 </div>
 </div>
 

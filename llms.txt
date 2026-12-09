@@ -235,7 +235,7 @@ fg_get_aes("lines",n_max=2)
 #> 1:    lines      D01 color black        all Low cardinality line colors
 #> 2:    lines      D02 color   red        all Low cardinality line colors
 fg_update_line_colors( rev(RColorBrewer::brewer.pal(8,"GnBu"))[1:2] )
-#> Saved aesthetic updates to C:\Users\DFH\AppData\Local/R/cache/R/FinanceGraphs/fg_aes.RD
+#> Saved all aesthetic updates to C:\Users\DFH\AppData\Local/R/cache/R/FinanceGraphs/fg_aes.RD
 fg_get_aes("lines",n_max=3)
 #>    category variable  type   value const used                     helpstr
 #> 1:    lines      D01 color #08589E        all Low cardinality line colors
@@ -463,6 +463,48 @@ fg_eventStudy(yc_CMSUST,dtset,output="scatter",nbd_back=5,nbd_fwd=6,
 ![Scatter plot of moves before and after Fed Rate
 Cuts](reference/figures/README-EventStudies2-1.png)
 
+## Retracement Graphs (New 12/2026)
+
+What’s lagged? What’s outperformed? A retracement graph easily
+identifies outliers when they are generally correlated to each other.
+Given a set of assets and a time frame that identifies (e.g.) a peak and
+a trough in markets, the idea is to see what the range of each asset was
+from the start of the period until now. Starting with the relative
+returns from a start date, and end date, and a subsequent date, the
+[`fg_retracegraph()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_retracegraph.md)
+function will plot those **and** a fraction that shows where the current
+level is as a percentage of the ranges. Taking individual ranges for
+each asset automatically controls for relative variances and wildly
+different base levels.
+
+There are several options for visualizing these returns, but the
+prototypical one is to create a bar graph with the worst and best
+returns (per asset) from a starting point and place the current level
+within that interval. This concept can be applied to any time series
+(including rates or spreads using the `denomninator="nom"` option).
+Applying the concept to FX (example), one can identify a large rally in
+the COP during the first three quarters of 2023, with the currency
+bouncing off a low on 2022-11-22 and putting in a peak on 2023-09-25.
+For a comparative analysis a year after that fact, we can plot returns
+for that and other currencies relative to the low (starting point) for
+the worst levels, the best levels and current levels. We can also add in
+arrows for the movement between those dates for each asset, as well as a
+**retracement percentage**, which is the percentile of the current level
+relative to the extremes.
+
+``` r
+
+fg_retracegraph(nomfxdta,"2022-11-22::2023-09-25",plottype="all,explain,dates,retracevalues,",sorton="retrace",lastdate="2024-08-04",
+                title="FX",denominator="start")
+```
+
+![FX Retracement](reference/figures/README-Retracement-1.png)
+
+The graph easily shows us that the COP is still the outperformer, while
+the BRL (up to that analysis date of 2024-08-04) has severely lagged.
+Details are in the documentation for the function. There are several
+options that add annotations to help understand the graph.
+
 # Package index
 
 ## All functions
@@ -520,6 +562,9 @@ Cuts](reference/figures/README-EventStudies2-1.png)
 - [`fg_prophet()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_prophet.md)
   : Add forecasts from the prophet package
 
+- [`fg_retracegraph()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_retracegraph.md)
+  : Retracement Graphs
+
 - [`fg_scatplot()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_scatplot.md)
   : Flexible and easy scatterplot generator, with time specific
   enhancements
@@ -550,6 +595,7 @@ Cuts](reference/figures/README-EventStudies2-1.png)
 
 - [`fg_get_aes()`](https://derekholmes0.github.io/FinanceGraphs/reference/get_constants.md)
   [`fg_get_aesstring()`](https://derekholmes0.github.io/FinanceGraphs/reference/get_constants.md)
+  [`fg_get_aesvalue()`](https://derekholmes0.github.io/FinanceGraphs/reference/get_constants.md)
   [`fg_display_colors()`](https://derekholmes0.github.io/FinanceGraphs/reference/get_constants.md)
   [`fg_print_aes_list()`](https://derekholmes0.github.io/FinanceGraphs/reference/get_constants.md)
   [`fg_get_datemap()`](https://derekholmes0.github.io/FinanceGraphs/reference/get_constants.md)
@@ -586,5 +632,6 @@ Cuts](reference/figures/README-EventStudies2-1.png)
 ### All vignettes
 
 - [FinanceGraphs-Customization](https://derekholmes0.github.io/FinanceGraphs/articles/FinanceGraphs-customization.md):
-- [Time-Series-dygraph](https://derekholmes0.github.io/FinanceGraphs/articles/Time-Series-dygraph.md):
+- [UNKNOWN
+  TITLE](https://derekholmes0.github.io/FinanceGraphs/articles/Time-Series-dygraph.md):
 - [Time-Series-scatterplot](https://derekholmes0.github.io/FinanceGraphs/articles/Time-Series-scatterplot.md):

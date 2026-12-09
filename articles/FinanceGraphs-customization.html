@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">FinanceGraphs</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.24</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,7 +34,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="../articles/FinanceGraphs-customization.html">FinanceGraphs-Customization</a></li>
-    <li><a class="dropdown-item" href="../articles/Time-Series-dygraph.html">Time-Series-dygraph</a></li>
+    <li><a class="dropdown-item" href="../articles/Time-Series-dygraph.html">UNKNOWN TITLE</a></li>
     <li><a class="dropdown-item" href="../articles/Time-Series-scatterplot.html">Time-Series-scatterplot</a></li>
   </ul>
 </li>
@@ -253,7 +253,7 @@ column</li>
 <span><span class="va">oldcolors</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">2</span>,<span class="fl">3</span><span class="op">)</span>,<span class="st">"value"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://scales.r-lib.org/reference/alpha.html" class="external-link">alpha</a></span><span class="op">(</span><span class="st">"blue"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">0.6</span>,<span class="fl">0.3</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co"># Note that we still keep "category" as "lines".  To add a new set, use a different name.</span></span>
 <span><span class="fu"><a href="../reference/set_constants.html">fg_update_aes</a></span><span class="op">(</span> <span class="va">oldcolors</span> <span class="op">)</span></span>
-<span><span class="co">#&gt; Saved aesthetic updates to /home/runner/.cache/R/FinanceGraphs/fg_aes.RD</span></span>
+<span><span class="co">#&gt; Saved all aesthetic updates to /home/runner/.cache/R/FinanceGraphs/fg_aes.RD</span></span>
 <span><span class="fu"><a href="../reference/get_constants.html">fg_display_colors</a></span><span class="op">(</span><span class="st">"lines"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="FinanceGraphs-customization_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="672"></p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
@@ -269,7 +269,7 @@ our own <code>"category"</code>:</p>
 <code class="sourceCode R"><span><span class="va">oldcolors</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">2</span>,<span class="fl">3</span><span class="op">)</span>,<span class="st">"value"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://scales.r-lib.org/reference/alpha.html" class="external-link">alpha</a></span><span class="op">(</span><span class="st">"red"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">0.6</span>,<span class="fl">0.3</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">oldcolors</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">2</span>,<span class="fl">3</span><span class="op">)</span>,<span class="st">"category"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"MyNewColors"</span>,<span class="fl">3</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/set_constants.html">fg_update_aes</a></span><span class="op">(</span> <span class="va">oldcolors</span> <span class="op">)</span></span>
-<span><span class="co">#&gt; Saved aesthetic updates to /home/runner/.cache/R/FinanceGraphs/fg_aes.RD</span></span>
+<span><span class="co">#&gt; Saved all aesthetic updates to /home/runner/.cache/R/FinanceGraphs/fg_aes.RD</span></span>
 <span><span class="fu"><a href="../reference/fg_scatplot.html">fg_scatplot</a></span><span class="op">(</span><span class="va">exampledta</span>,<span class="st">"y ~ x + color:id,MyNewColors"</span>,title<span class="op">=</span><span class="st">"with new colors"</span>,psize<span class="op">=</span><span class="fl">6</span><span class="op">)</span></span></code></pre></div>
 <p><img src="FinanceGraphs-customization_files/figure-html/unnamed-chunk-10-1.png" class="r-plt" alt="" width="672"></p>
 </div>
