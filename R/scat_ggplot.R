@@ -324,12 +324,12 @@ fg_scatplot<-function(indata,plotform,type="scatter",datecuts=c(7,66),
       a3 <- a3[inbox==TRUE,]  # Take out
     }
     # Set viewing area
-    pct_x <- as.numeric(fg_get_aesstring("expand_x"))
-    pct_y <- as.numeric(fg_get_aesstring("expand_y"))
+    pct_x <- fg_get_aesvalue("expand_x")
+    pct_y <- fg_get_aesvalue("expand_y")
     bbox[,let(xx=c((1-pct_x),(1+pct_x))*as.numeric(xx),yy=c((1-pct_y),(1+pct_y))*as.numeric(yy))]
 
    # Actual Plot
-    tsizes <- as.numeric(fg_get_aesstring("scattextsize"))
+    tsizes <- fg_get_aesvalue("scattextsize")
     # DO later: colno a new color
     # Separate hex determination by group
 
@@ -339,7 +339,7 @@ fg_scatplot<-function(indata,plotform,type="scatter",datecuts=c(7,66),
     # ----------------------------------------
       pjit = position_jitterdodge(jitter.width=jitter[1],dodge.width=jitter[2])
       tface <- fg_get_aesstring("scattextfont")
-      tsize_higlight <- as.numeric(fg_get_aesstring("labelhilightsize"))*tsize
+      tsize_higlight <- fg_get_aesvalue("labelhilightsize")*tsize
       text_aes <- collect_aes(grparts[item %in% s("color;label;text")])
       # Get highlighted dataset
       if(use_col("label")) {
@@ -533,7 +533,7 @@ fg_scatplot<-function(indata,plotform,type="scatter",datecuts=c(7,66),
     legend_prefix <- ifelse(legendinside==TRUE,"inside","")
     symboldets <- as.list(grparts[item=="symbol",])
     if(symboldets[["addscales"]]) {
-      shapeset <- as.numeric(fg_get_aesstring("scatshape"))
+      shapeset <- fg_get_aesvalue("scatshape")
       legloc <- paste0(legend_prefix,fg_get_aesstring("legloc_symbol"))
       guideset[['symbol']]<-legd_guide(legloc,title=symboldets[['colnm']],ncats= as.numeric(symboldets[["ncnt"]]))
       p<-p+scale_shape_manual(values=shapeset,name=symboldets[["colnm"]],labels=levels(a3$symbolfactor))

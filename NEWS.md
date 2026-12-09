@@ -1,4 +1,9 @@
-# FinanceGraphs 0.9.24
+# FinanceGraphs 0.9.3
+
+## New Functionality
+
+* New graph type `fg_retracegraph()`
+
 
 * Removed `ggtext` dependency
 * `fg_seasonalstudy()` ignores events datasets when a data.table with no rows passed.
@@ -6,6 +11,8 @@
 * Updated internal date maps to fix option expiration error in 2029.
 * Added new helper functions `fg_ts_to_drawdowns()` and `fg_drawdowns_to_events()`
 * Fixed Initial load of aesthetics so existing aesthetics are merged into defaults rather than replacing them.
+* `extenddtstr()` now fits largest intersecting range with `mindt` and `maxdt` arguments
+
 
 # FinanceGraphs 0.9.2
 
@@ -56,3 +63,4 @@
 # FinanceGraphs 0.6.0
 
 * `fg_scatplot()` new function
+3

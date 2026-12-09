@@ -160,7 +160,7 @@ fg_seasonalstudy <-function(indta,
   label_size <- fifelse(nrollpds>15,3,5) # Prob shoudl parametersize
   if(graphtype=="line") {
     g1=ggplot(indta,aes(x=daysfromroll,y=fg_value,color=rollpd,linewidth=islastpd))+geom_line(aes(group=rollpd),show.legend=FALSE)
-    g1=g1+scale_discrete_manual("linewidth",values=as.numeric(fg_get_aes("seas_linewidth")$value))
+    g1=g1+scale_discrete_manual("linewidth",values=fg_get_aesvalue("seas_linewidth"))
     labeldt <- ulast
   }
   if(grepl("hex",graphtype)) {

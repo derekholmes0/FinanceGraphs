@@ -6,7 +6,8 @@
 #' @rdname get_constants
 #' @description
 #' `fg_get_aes()` gets aethestic  `data.frame` for use in graphs.
-#' `fg_get_aesstring()` takes a column from the `data.frame` retrieved by `fg_get_aes()`
+#' `fg_get_aesstring()` returns the text value(s) for a named aesthetic.`
+#' `fg_get_aesvalue()` returns attext or numeric value for a named aesthetic.`
 #' `fg_print_aes_list()` prints names of aesthetics used internally in FinanceGraph functions.
 #' `fg_display_colors()` Shows a plot with current colors.
 #' `fg_get_datemap()` returns a data.table of all dates and date mappings
@@ -81,6 +82,20 @@ fg_get_aesstring <- function(item="",n_max=NA_integer_,toget="value",rtnifnotfou
   else {
     return( fg_get_aes(item,n_max=n_max)[[toget]] )
   }
+}
+
+#' @import data.table
+#' @rdname get_constants
+#' @export
+fg_get_aesvalue <- function(item="",n_max=NA_integer_,toget="value",rtnifnotfound=FALSE) {
+  if(rtnifnotfound==TRUE & nrow(the_fg$aesset[category==item,])<=0) {
+    baseval <- NA_character_
+  }
+  else {
+    baseval <- fg_get_aes(item,n_max=n_max)[[toget]]
+    if(grepl("^\\s*[0-9]+\\.*[0-9]*\\s*$",baseval[1])) { baseval<-as.numeric(baseval) }
+  }
+  return(baseval)
 }
 
 # --- Helpers

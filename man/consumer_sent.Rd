@@ -16,7 +16,7 @@ A data frame with 120 rows and 3 columns
 }
 }
 \source{
-\url{https://fred.stlouisfed.org/}
+\url{https://www.federalreserve.gov/}
 }
 \usage{
 consumer_sent

@@ -61,7 +61,7 @@ fg_tsboxplot(indt,title="",xlab="",ylab="",
 
 \item{trimpctile}{(Default 0) trims data before any plotting to fall within \code{c(trimpctile,1-trimpctile)} percentiles within each variable.}
 
-\item{legend}{(Default \code{"insidetop"}) Where to put the legend}
+\item{legend}{(Default \code{"insidetop"}). Where to put legend.  Choices are \code{c("inside","insidebottomleft","insidebottom","insidebottomright", "insidetopleft","insidetop","insidetopright","top","topleft","topright","bottom","bottomleft","bottomright","right","left","none")}}
 
 \item{meltvar}{(Default: \code{"variable"} Name of variable with unit category.}
 

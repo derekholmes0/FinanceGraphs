@@ -68,8 +68,6 @@ oob_box,,alpha,0.1,,fg_scatplot,Aesthetics of bounding box if winsorized
 optexp,,color,blue,,fgts_dygraph,Optiona Expiration color
 range,,color,#FFE6E6,,fgts_dygraph,Rnage Background color
 rebase,,color,grey50,,fgts_dygraph,Rebased data color
-retrace,base,color,blue,,,
-retrace,dot,color,red,,,
 roll,,color,grey30,,fgts_dygraph,IMM Roll Date color
 rolldates,,color,blue,,fgts_dygraph,IMM Roll Date color
 scatlabel_bg,,color,wheat,,fg_scatplot,Last Point label background
@@ -146,3 +144,22 @@ seas_projlt,,linestyle,3131,,fg_seasonalstudy,Linestyle of projections
 draws,nonol_dd,color,#ffcdcd,,fgts_dygraph,Drawdown background color: Bad
 draws,table,color,#c0dccc,,fgts_dygraph,Drawdown background color: Bad
 draws,nonol_du,color,#c0dccc,,fgts_dygraph,Drawdown background color: Good
+rt_bar_color,,color,blue,,fg_retracegraph,Retracement range color
+rt_bar_shape,,shape,16,,fg_retracegraph,Retracement range Shape for Now
+rt_bar_ptsize,,size,2,,fg_retracegraph,Retracement range Point
+rt_bar_size,,linewidth,1.5,,fg_retracegraph,Retracement range Size
+rt_pctrt_color,,color,red,,fg_retracegraph,Percent retrace point
+rt_pctrt_size,,size,4,,fg_retracegraph,Percent retrace point
+rt_pctrt_shape,,shape,18,,fg_retracegraph,Percent retrace point
+rt_label_size,,size,4,,fg_retracegraph,Label text size
+rt_label_color,,color,red,,fg_retracegraph,Label text color
+rt_zeroline,,color,black,,fg_retracegraph,Zero Line
+rt_zeroline_width,,linewidth,1,,fg_retracegraph,Zero Line Linewidth
+rt_gridcolor,,color,grey,,fg_retracegraph,Grid color
+rt_datearrow_color,,color,blue,,fg_retracegraph,DateArrow Color
+rt_datearrow_nudge,,nudge,0.1,,fg_retracegraph,DateArrow Nudge
+rt_datearrow_width,,linewidth,1.5,,fg_retracegraph,DateArrow Linewidth
+rt_explain_color,,color,blue,,fg_retracegraph,Values at End Pt
+rt_explain_size,,shape,3,,fg_retracegraph,Values at End Pt
+rt_explain_face,,size,1.5,,fg_retracegraph,Values at End Pt
+rt_n_to_portrait,,,10,,fg_retracegraph,Number of series beyond which porttrait mode is used

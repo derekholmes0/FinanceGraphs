@@ -10,7 +10,7 @@
 #'   \item{pricce}{Observation}
 #' }
 #'
-#' @source <https://fred.stlouisfed.org/>
+#' @source <https://www.federalreserve.gov/>
 "consumer_sent"
 
 #' Monthly recession indicator, FRED code RECPROUSM156N
@@ -23,7 +23,7 @@
 #'   \item{pricce}{Observation}
 #' }
 #'
-#' @source <https://fred.stlouisfed.org/>
+#' @source <https://www.federalreserve.gov/>
 "recession_indic"
 
 
@@ -170,10 +170,10 @@
 #' \describe{
 #'  \item{variable}{Term of UST}
 #'  \item{date}{Date of observation}
-#'  \item{value}{Annualized Percent interest rae}
+#'  \item{value}{Annualized Percent interest rate}
 #' }
 #'
-#' @source <https://fred.stlouisfed.org/>
+#' @source <https://www.federalreserve.gov/>
 "yc_CMSUST"
 
 

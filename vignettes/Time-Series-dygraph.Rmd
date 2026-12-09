@@ -1,4 +1,4 @@
----
+consu---
 title: "Time-Series-dygraph"
 output: rmarkdown::html_vignette
 vignette: >
@@ -496,7 +496,7 @@ Entire new categories can be added. Here are a few examples:
 
 ### Recession Indicators
 
-Adding recession indicators from [FRED](https://fred.stlouisfed.org/series/RECPROUSM156N).   FRED
+Adding recession indicators from FRED (See fred.stlouisfed.org) series `RECPROUSM156N`.   FRED
 has a monthly probability of recession indicator. Mapping that indicator to a yes/no series using
 a 7pct threhold, we can add recession events using the event helper `fg_signal_to_events()`:
 

@@ -86,7 +86,7 @@ fg_update_aes <- function(indta,aestype=NA_character_,persist=TRUE,replace=FALSE
       newd <- dir.create(the_fg$cachedir)
     }
     save(newaes,file=the_fg$aesfn)
-    message("Saved aesthetic updates to ",the_fg$aesfn)
+    message("Saved all aesthetic updates to ",the_fg$aesfn)
   }
   invisible(newaes)
 }

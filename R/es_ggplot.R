@@ -165,7 +165,7 @@ fg_eventStudy<-function(indata,dtset,output="path",changeas="diff",
       curlabs[c("ccap")]<-c("Change across events, with fit line")
       }
     }
-  if(grepl("med",what_to_plot[1])) {
+  if(grepl("med",what_to_plot[1])) { # pathbyvar
     if(what_to_plot[[2]]=="var") {
       g1<- ggplot(evstats[is.na(eventid),],aes(x=idelta,color=variable))
       g1<- g1 + geom_line(aes(y=s50),linewidth=1.2)
@@ -199,8 +199,7 @@ fg_eventStudy<-function(indata,dtset,output="path",changeas="diff",
       g1<- ggplot(finaldta,aes(x=fidelta,y=eventval))+geom_boxplot(outlier.shape=NA,fill=0.2)
       curlabs[c("ccap")]<-c("Moves across tickers and variables")
     }
-    g1<- g1 + gline_y(color=fg_get_aesstring("espath_y"),linetype="dotted",int=as.factor(0),
-                      linewidth=fg_get_aesstring("espath_y",toget="const")  |> as.numeric())
+    g1<- g1 + gline_y(color=fg_get_aesstring("espath_y"),linetype="dotted",int=as.factor(0),linewidth=fg_get_aesvalue("espath_y",toget="const"))
   }
   if(what_to_plot[1]=="scatter") {
     pdt_1<- finaldta[,.SD[c(1,.N),.(eventval,id=fifelse(sign(idelta)<0,"ps","pe"))],by=.(variable,eventid)]
@@ -221,11 +220,11 @@ fg_eventStudy<-function(indata,dtset,output="path",changeas="diff",
 
   }
   if(!(what_to_plot[1] %in% c("box","scatter"))) {
-    g1<- g1 + gline_y(color=fg_get_aesstring("espath_y"),linetype="dotted",linewidth=fg_get_aesstring("espath_y",toget="const")  |> as.numeric())
+    g1<- g1 + gline_y(color=fg_get_aesstring("espath_y"),linetype="dotted",linewidth=fg_get_aesvalue("espath_y",toget="const"))
     g1<- g1 + scale_x_continuous(breaks=seq(-nbd_back,nbd_fwd))
   }
   if(!(what_to_plot[1] %in% c("scatter"))) {
-    g1<- g1 + gline_x(color=fg_get_aesstring("espath_x"),linewidth=fg_get_aesstring("espath_x",toget="const")  |> as.numeric())
+    g1<- g1 + gline_x(color=fg_get_aesstring("espath_x"),linewidth=fg_get_aesvalue("espath_x",toget="const"))
   }
   g1<- g1 + scale_y_continuous(n.breaks=10)
   g1<- g1 + fg_current_theme()

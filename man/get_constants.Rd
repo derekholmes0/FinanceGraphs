@@ -3,6 +3,7 @@
 \name{fg_get_aes}
 \alias{fg_get_aes}
 \alias{fg_get_aesstring}
+\alias{fg_get_aesvalue}
 \alias{fg_display_colors}
 \alias{fg_print_aes_list}
 \alias{fg_get_datemap}
@@ -12,6 +13,13 @@
 fg_get_aes(item = "", n_max = NA_integer_, asdataframe = FALSE)
 
 fg_get_aesstring(
+  item = "",
+  n_max = NA_integer_,
+  toget = "value",
+  rtnifnotfound = FALSE
+)
+
+fg_get_aesvalue(
   item = "",
   n_max = NA_integer_,
   toget = "value",
@@ -47,7 +55,7 @@ fg_current_theme()
 }
 \description{
 \code{fg_get_aes()} gets aethestic  \code{data.frame} for use in graphs.
-\code{fg_get_aesstring()} takes a column from the \code{data.frame} retrieved by \code{fg_get_aes()}
+\code{fg_get_aesstring()} returns the text value(s) for a named aesthetic.\verb{ }fg_get_aesvalue()\verb{ returns attext or numeric value for a named aesthetic.}
 \code{fg_print_aes_list()} prints names of aesthetics used internally in FinanceGraph functions.
 \code{fg_display_colors()} Shows a plot with current colors.
 \code{fg_get_datemap()} returns a data.table of all dates and date mappings

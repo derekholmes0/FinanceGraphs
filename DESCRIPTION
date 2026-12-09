@@ -1,6 +1,6 @@
 Package: FinanceGraphs
 Title: Flexible Graphs for Analysis of Financial Data and Time Series
-Version: 0.9.24
+Version: 0.9.3
 Authors@R: 
     person("Derek", "Holmes", , "derek@derekholmes.com", role = c("aut", "cre", "cph"))
 Description: Flexible wrappers around R graphics modules 'dygraphs' <https://dygraphs.com/> and 'ggplot2' <https://ggplot2.tidyverse.org/> to visualize data commonly found in Financial Studies, with an emphasis on time series.
@@ -21,6 +21,7 @@ Imports:
     lubridate (>= 1.7.0),
     utils (>= 4.0.0),
     tidyr (>= 0.6.3),
+    rlang (>= 1.1.0),
     xts (>= 0.10.0),
     qlcal (>= 0.1.0),
     graphics (>= 4.0.0),
@@ -54,4 +55,4 @@ VignetteBuilder: knitr
 URL: https://github.com/derekholmes0/FinanceGraphs, https://derekholmes0.github.io/FinanceGraphs/
 BugReports: https://github.com/derekholmes0/FinanceGraphs/issues
 Config/Needs/website: rmarkdown
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2

@@ -11,12 +11,12 @@ A long format \code{data.table} with constant maturity UST with tenors 2 year, 1
 \describe{
 \item{variable}{Term of UST}
 \item{date}{Date of observation}
-\item{value}{Annualized Percent interest rae}
+\item{value}{Annualized Percent interest rate}
 }
 }
 }
 \source{
-\url{https://fred.stlouisfed.org/}
+\url{https://www.federalreserve.gov/}
 }
 \usage{
 yc_CMSUST

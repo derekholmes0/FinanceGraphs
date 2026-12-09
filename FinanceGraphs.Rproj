@@ -23,3 +23,5 @@ PackageRoxygenize: rd,collate,namespace
 
 QuitChildProcessesOnExit: Yes
 DisableExecuteRprofile: Yes
+
+EditorTheme: Pastel On Dark

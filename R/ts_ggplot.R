@@ -39,7 +39,8 @@
 #' @param facetform (Default: "") Any faceting formula which includes text or factor columns in `indt`. See examples and note that facets can also be added using [ggplot2::facet_grid()] to the output graph.
 #' @param ycoord (Default NULL) a two element list with limits on y corrdinates
 #' @param trimpctile (Default 0) trims data before any plotting to fall within `c(trimpctile,1-trimpctile)` percentiles within each variable.
-#' @param legend (Default `"insidetop"`) Where to put the legend
+#' @param legend (Default `"insidetop"`). Where to put legend.  Choices are `c("inside","insidebottomleft","insidebottom","insidebottomright",
+#'          "insidetopleft","insidetop","insidetopright","top","topleft","topright","bottom","bottomleft","bottomright","right","left","none")`
 #' @param meltvar (Default: `"variable"` Name of variable with unit category.
 #' @param flip (Default `FALSE`) If `TRUE` then categories are arranged vertically
 #' @param ptsize (Default: 3) Size of points for `doi` parmeter
@@ -55,6 +56,7 @@
 #'         addline="last",boxtype="violin",title="Real Eff. Exch Rates (Violin)")
 #' @import data.table
 #' @importFrom forcats fct_reorder
+#' @importFrom rlang sym
 #' @export
 fg_tsboxplot<-function(indt,title="",xlab="",ylab="",
                       breaks=c(7,30,90,360), doi="last", normalize="", orderby="",
@@ -212,3 +214,201 @@ fg_tsboxplot<-function(indt,title="",xlab="",ylab="",
     }
     return(g1)
 }
+
+
+#' @name fg_retracegraph
+#' @title Retracement Graphs
+#' @description Plots a novel retracement graph capable of normalizing wildly different time series.
+#' @param indt A long-form (normalized) time series `data.frame()` with at least one date column and a key (variable) columns.
+#' @param dtstr Date string of the form "yyyy-mm-dd::yyyy-mm-dd" with representing beginning and end of retracement periods
+#' @param lastdate Last date to consider in retracement analysis, if not latest date in input data.   Default: NULL
+#' @param plottype Type of plot to produce, with optional options after commas. Choices are:
+#' |`plottype`|Description|
+#' |:--------:|:--------------------------------------|
+#' |`range`|Lowest and Highest values per symbol within dates `dtstr`|
+#' |`all` (Default)|Lowest and Highest values per symbol within dates `begstr::lastdate`|
+#' |`dates`|Exact levels at endpoints of `dtstr`|
+#'
+#' possibly with the following options:
+#'
+#' |`option`|Alias|Description|
+#' |:--------:|:--------------------------------------|
+#' |`nopct`||Suppress percent retracement dots|
+#' |`normpct`||Normalize percent retracement dots to fill graph|
+#' |`dates`|`date`|Add points for values at endpoints of `dtstr`|
+#' |`invert`||Display points as (denominator/value)|
+#' |`retracelabels`||Adds repeled variable level at retracement percentages|
+#' |`titleonly`||Do not decorate title with date information|
+#' |`noexplanation`||Suppress explanatory captions and subtitles|
+#' |`explain`||Add explanatory notes onto first symbol|
+#' |`portrait`||Ensure graph is portrait|
+#' |`landscape`||Ensure graph is landscape|
+#'
+#' Note that the default orientation is landscape unless the number of variable is more than the
+#' saved aesthetic `rt_n_to_portrait`.
+#'
+#' For example, `all,nopct` produces a graph with a line segment representing the lowest and highest percentage moves from the start
+#' level for each variable.  It includes the last level, but does not put a retracement percentage point.
+#'
+#' @param denominator How to normalize data on graph. Changes (e.g. from start to end date) are all divided by this value. Choices are:
+#' |`denominator`|Alias|Description|
+#' |:--------:|:--------------------------------------|
+#' |`start` (Default)||Graph points are shown as percentage changes from start of `dtstr`|
+#' |`end`||Graph points are shown as percentage changes from end of `dtstr`|
+#' |`avg`||Graph points are shown as percentage changes from average over `dtstr`|
+#' |`nom`|`1`|Graph points are not normalized (useful for rates or spreads)|
+#'
+#' @param sorton How to sort items on graph.  Options are
+#' |`sorton`|Description|
+#' |:--------:|:--------------------------------------|
+#' |`retrace` (Default)|Percentage of retracement|
+#' |`alpha`|Alphabetical order|
+#' |`nosort`|No sorting applied|
+#' @param title Title for Graph, which will have explanatory verbiage appended unless `titleonly` is in `plottype`
+#' @param meltvar Grouping variable, typically with asset names. Default: `"variable"`
+#' @param centerpct Center of percentage retracements in percentage terms.  (Default 0.5)
+#' @param exclude List or Semi-colon delimited string of `group_var` to omit. Default `""`
+#' @param meltvar Variable containing levels of time series.
+#' @param ycoord Override largest y coordinates for graph.  Default (-Inf,+Inf)
+#' @param eliminate_n Excludes `eliminate_n` largest movers from graph. (Default 0)
+#' @return `ggplot2` object with retracement graph
+#' @details DETAILS
+#' @examples
+#' require(data.table)
+#' dtstr = "2022-11-22::2023-09-25"
+#' dtlist <- extenddtstr(dtstr,rtn="list")
+#' # Set the stage for what period we are looking at. Assume the data ends at 2024-08-04
+#' eventset<-data.table(DT_ENTRY=dtlist[1], END_DT_ENTRY=dtlist[2],color="#9595FFFF")
+#' fgts_dygraph(nomfxdta,rebase=",100",
+#'          title="FX retracement data, using blue area as reference period",
+#'          events="dt,Today/EndofAnalysis,2024-08-04",event_ds=eventset)
+#' # Retrace Graph
+#' fg_retracegraph(nomfxdta,"2022-11-22::2023-09-25",plottype="all,explain,retracevalues", title="FX")
+#' @rdname fg_retracegraph
+#' @importFrom rlang sym
+#' @export
+fg_retracegraph <- function(indt,dtstr,lastdate=NULL,plottype="all",denominator="start",sorton="retrace",
+                              exclude="",title="",centerpct=0.5,ycoord=c(-Inf,+Inf),eliminate_n=0,meltvar="variable") {
+  str=varstub=pctof=denstub=dentitle=varstub_lo=varstub_hi=varstub_last=denom=NULL
+  idx_now=idx_min=idx_max=idx_end=idx_start=pctofrange=tlabel=exp_short=expl=NULL
+  plotoptions <- s(tolower(plottype),sep=",")[-1]
+  plottype <- s(tolower(plottype),sep=",")[1]
+  denominator<-tolower(denominator); sorton<-tolower(sorton)
+  list2env(generic_to_melt(indt,"dtm;dt_colnames",meltvar=meltvar),envir=environment(NULL))
+  dtm <- dtm[!data.table(variable=s(exclude)),on=.(variable)]
+  dttonow <- extenddtstr(dtstr,maxdt=as.Date(lastdate %||% max(dtm$DT_ENTRY)))
+  message_if(the_fg$verbose,"fg_retracegraph(",plottype," normd by ",denominator, "sort on ",sorton, ") from ",dtstr," measured at ",dttonow)
+  indt_tonow <- narrowbydtstr(dtm,dttonow)[order(variable,DT_ENTRY)]
+  indt_todt <- narrowbydtstr(dtm,dtstr)[order(variable,DT_ENTRY)]
+  dtlist <- as.character(extenddtstr(dtstr,rtn="list"))
+
+  # variable names
+  varmap = data.table(str=s("range;all;dates"),varstub_lo=s("min_todt;min_tonow;start"), varstub_hi=s("max_todt;max_tonow;end"),
+                      varstub_last=s("now;now;now"),varstub=s("_todt;_tonow;_todt"), exp_short=s("period ;pdtonow ;period"),
+                      expl=c(paste0("Bar is min/max over ",dtstr),paste0("Bar is min/max over ",dttonow),
+                             paste0("Bar ends are pts at ",dtlist[1]," and ",dtlist[2])))
+  if( nrow(tmplist <- varmap[str==plottype,])<=0 ) { stop("fg_retracegraph: ", plottype," not a valid option")}
+  list2env(setNames(as.list(tmplist), s("tstr;varstub_lo;varstub_hi;varstub_last;varstub;exp_short;expl")),envir=environment(NULL))
+
+  # Denominators
+  denmap <- data.table(str=s("avg;first;start;end;last;nom;1"),
+                       denstub=c(varstub,"","","","","",""),
+                       pctof=s("avg;start;start;end;end;n1;n1"),
+                       dentitle=c(rep("Pct Change",5),rep("Change",2)),
+                       pctstring=c("avg",dtlist[[1]],dtlist[[1]],dtlist[[2]],dtlist[[2]],"",""))
+  denmap <- denmap[denominator==str,][,let(pctof=paste0(pctof,denstub),dentitle=paste0(dentitle," from ",pctof))][]
+  list2env(denmap,envir=environment(NULL))
+
+    # Sorting variable
+  catorder <- dtm[,.SD[1],by=.(variable)][,.(variable,origorder=.I)]
+  sorton <- data.table(str=s("retrace;alpha;nosort"), sortvar=s("pctofrange;variable;origorder"))[str==sorton,]$sortvar
+
+  # Statistics and endpoints values
+  dtstat_tonow  <- indt_tonow[,.(avg_tonow=mean(value,na.rm=T),min_tonow=min(value,na.rm=T),max_tonow=max(value,na.rm=T),
+                                 start=first(value),now=last(value),n1=1 ),by=.(variable)]
+  dtstat_range  <- indt_todt[,.(avg_todt=mean(value,na.rm=T),min_todt=min(value,na.rm=T),max_todt=max(value,na.rm=T),
+                                end=last(value)),by=.(variable)]
+  sdcols <- c("variable","start","end",varstub_lo,varstub_hi,varstub_last,pctof)
+  uall <- dtstat_tonow[dtstat_range,on=.(variable)][,.SD,.SDcols=sdcols]
+  setnames(uall, s("variable;start;end;min;max;now;denom"))
+
+  bad_vars <- uall[abs(min-max)<=0.001,.(variable)]
+  uall <- uall[!bad_vars,on=.(variable)]
+  if(nrow(bad_vars)>0) { message("fg_retracegraph: dropping ",bad_vars$variable, " which have no movement") }
+  if(nrow(uall)<=0) { stop("fg_retracegraph: No data to plot")}
+  vnames <- s("start;min;max;now;end")
+  # Invert if requested
+  invert <- rep("invert" %in% plotoptions,nrow(uall))
+  uall <- uall[, paste0("idx_",vnames) := lapply(.SD,\(x) fifelse(invert, 100*(denom/x-1), 100*(x/denom-1))),  .SDcols=vnames]
+  if("invert" %in% plotoptions) {
+    uall <- uall[, let(pctofrange=100*(-(idx_now-idx_max)/(idx_max-idx_min)-centerpct), pctofdates=100*(idx_now-idx_end)/(idx_start-idx_end)-centerpct)]
+  }
+  else {
+    uall <- uall[, let(pctofrange=100*((idx_now-idx_min)/(idx_max-idx_min)-centerpct), pctofdates=100*(idx_now-idx_end)/(idx_start-idx_end)-centerpct)]
+  }
+  uall <- catorder[uall,on=.(variable)][order(get(sorton))]
+
+  # Eliminate top n movers
+  if(eliminate_n>0) { uall <- uall[frank(abs(get(sorton)))<=(nrow(uall)-eliminate_n),]  }
+
+  # Normalize pctchange if needed
+  ycoord_dta <- range(uall[,.SD,.SDcols=patterns("^idx")])
+  ycoord <- c(pmax(ycoord[1],ycoord_dta[1]), pmin(ycoord[2],ycoord_dta[2]))
+  if("normpct" %in% plotoptions) {
+    mult <- 0.8*(ycoord[2]-ycoord[1])/(max(uall$pctofrange)-min(uall$pctofrange))
+    message("Normalizing with mult",mult, "range of prev pctofrange=", range(uall$pctofrange))
+    uall <- uall[, pctofrange:=mult*pctofrange][]
+  }
+  g1=ggplot(uall) + geom_pointrange(aes(x=variable,y=idx_now,ymin=idx_min,ymax=idx_max),
+                                    color=fg_get_aesvalue("rt_bar_color"),alpha=1,
+                                    size=fg_get_aesvalue("rt_bar_ptsize"),
+                                    linewidth=fg_get_aesvalue("rt_bar_size"),
+                                    shape=fg_get_aesvalue("rt_bar_shape"))
+  if(!("nopct" %in% plotoptions)) {
+    g1 <- g1 + geom_point(aes(x=variable, y=pctofrange),color=fg_get_aesvalue("rt_pctrt_color"),size=fg_get_aesvalue("rt_pctrt_size"),
+                          shape=fg_get_aesvalue("rt_pctrt_shape"))
+  }
+  if("retracelabels" %in% plotoptions) {
+    g1 <- g1 + ggrepel::geom_text_repel(aes(x=variable, y=pctofrange,label=variable), color=fg_get_aesvalue("rt_label_color"),
+                                        size=fg_get_aesvalue("rt_label_size"), fontface="bold")
+  }
+  if("retracevalues" %in% plotoptions) {
+    g1 <- g1 + ggrepel::geom_text_repel(aes(x=variable, y=pctofrange,label= sprintf("%-4.0f",pctofrange)), color=fg_get_aesvalue("rt_label_color"),
+                                        size=fg_get_aesvalue("rt_label_size"), fontface="bold")
+  }
+  if("explain" %in% plotoptions) {
+      expldta <- uall[,.SD[1],.SDcols=patterns("^(variable|idx)"),] |> melt(id.vars=c("variable"),variable.name = "stat")
+      expldta <- expldta[!data.table(stat=s("idx_start;idx_end")), on=.(stat)]
+      expldta <- expldta[, tlabel:=fifelse(stat=="idx_now","now",gsub("idx_",exp_short,as.character(stat)))]
+      g1 <- g1 + ggrepel::geom_text_repel(aes(x=variable, y=value,label=tlabel),
+                                          color=fg_get_aesvalue("rt_explain_color"),size=fg_get_aesvalue("rt_explain_size"),
+                                          fontface=fg_get_aesvalue("rt_explain_face"),data=expldta)
+    }
+  if(length(intersect(s("dates;date"),plotoptions))>0) {
+    g1 <- g1 + geom_segment(aes(x=variable,y=idx_start,yend=idx_end), position=position_nudge(x=fg_get_aesvalue("rt_datearrow_nudge")),
+                                color=fg_get_aesvalue("rt_datearrow_color"), linewidth=fg_get_aesvalue("rt_datearrow_width"),
+                                arrow=arrow(type="closed"))
+  }
+
+  g1 <- g1+geom_hline(yintercept=0,color=fg_get_aesvalue("rt_zeroline"),linewidth=fg_get_aesvalue("rt_zeroline_width"))
+  g1 <- g1+theme(panel.grid.major=element_line(color=fg_get_aesvalue("rt_gridcolor")))
+
+  x_title <- fifelse("titleonly" %in% plotoptions,title,paste0(title,fifelse("invert" %in% plotoptions,"(Inverted)","")," Retracement over ",dtstr))
+  g1 <- g1+labs(title=x_title, x="",y=dentitle)
+  if(!("noexplanation" %in% plotoptions)) {
+    subt <- paste0(", Diamond: Last as pct of range ",fifelse(centerpct>0,paste0(" less ",100*centerpct," pct"),""))
+    subt <- paste0(expl," as pct chg from ",pctof,". Dot: Latest", fifelse("nopct" %in% plotoptions,"",subt))
+    g1 <- g1+labs(subtitle=subt, caption=paste("Sorted by",sorton))
+  }
+  xorder <- uall$variable
+  if(!("landscape" %in% plotoptions)) {
+    if("portrait" %in% plotoptions || length(unique(uall$variable))>=fg_get_aesvalue("rt_n_to_portrait")) {
+      g1<- g1 + coord_flip()
+      xorder=rev(xorder)
+    }
+  }
+  g1 <- g1 + scale_x_discrete(limits=xorder) #  + scale_y_continuous(limits=ycoord)
+  g1 <- g1+fg_current_theme()
+  return(g1)
+}
+

@@ -103,8 +103,9 @@ extenddtstr <- function(instr,begchg=0,endchg=0,mindt=NULL,maxdt=NULL,rtn="",rtn
     rtnstyle <- "list"
   }
   if(rtn=="totoday") { spl[2] <- NA_real_ }
-  if(lubridate::is.instant(mindt)) { spl[1] <- max(spl[1],mindt) }
-  if(lubridate::is.instant(maxdt)) { spl[2] <- min(spl[2],maxdt) }
+  # Change 261204: was max(spl[1],mindt)
+  if(lubridate::is.instant(mindt)) { if(mindt<spl[2]) { spl[1] <- mindt }}
+  if(lubridate::is.instant(maxdt)) { if(maxdt>spl[1]) { spl[2] <- maxdt }}
   if(rtnstyle=="list") { return(spl) }
   return(paste0(as.character(spl[1]),'::',data.table::fcoalesce(as.character(spl[2]),"")))
 }
