@@ -411,6 +411,9 @@ fgts_dygraph(eqtypx[,.(date,EEM)],dtstartfrac=0.6,roller=1,title="5/20 MA positi
 suppressPackageStartupMessages(require(tidyquant))
 all_events <- rbindlist(list(fg_tq_divs(c("IBM")),earnings_ibm |> fg_av_earnings() ))
 fgts_dygraph(eqtypx[,.(date,QQQ,IBM)],title="With earnings and divs",dtstartfrac=0.8,event_ds=all_events)
+#> Warning in `[.data.table`(event_ds, , let(END_DT_ENTRY = fcoal(END_DT_ENTRY, :
+#> Tried to assign NULL to column 'END_DT_ENTRY', but this column does not exist
+#> to remove
 ```
 
 Note that mutiple event sets can be used with `rbind`, and the color of
@@ -540,12 +543,11 @@ fgts_dygraph(eqtypx, title="Stock Prices, new colors", annotations="last,label",
 To just change series colors temporarily in a session (and not save them
 for future use, you can use
 [`fg_update_line_colors()`](https://derekholmes0.github.io/FinanceGraphs/reference/set_constants.md)
-as in the next example
+without persistence, as in the next example
 
 ``` r
 
-fg_update_line_colors(c("gray30","gray30","red","gray30"))
-#> Saved all aesthetic updates to /home/runner/.cache/R/FinanceGraphs/fg_aes.RD
+fg_update_line_colors(c("gray30","gray30","red","gray30"), persist=FALSE)
 fgts_dygraph(eqtypx, title="Stock Prices, line colors", annotations="last,label",rebase=",100",bg_opts="grid,none")
 ```
 

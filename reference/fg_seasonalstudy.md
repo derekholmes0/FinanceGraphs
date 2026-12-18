@@ -146,7 +146,7 @@ object displaying seasonality
 ``` r
 require(data.table)
 assetcols <- c("EEM","IBM","QQQ","TLT")
-eqtyidx<-eqtyrtn[,(assetcols):=lapply(.SD,\(x) 100*(exp(cumsum(fcoalesce(x,0))))),
+eqtyidx<-copy(eqtyrtn)[,(assetcols):=lapply(.SD,\(x) 100*(exp(cumsum(fcoalesce(x,0))))),
             .SDcols=assetcols]
 fg_seasonalstudy(eqtyidx,yvar="TLT",seasonaltype="yr",normalize="index",projectfwd="mean")
 

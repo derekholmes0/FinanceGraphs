@@ -150,10 +150,10 @@ fg_tsboxplot: Boxplots of time series
 ``` r
 fg_tsboxplot(eqtypx,breaks=c(7,30,360),normalize="byvar",hilightcats="QQQ",
        title="Equity prices, within ranges")
-
+#> Error in loadNamespace(x): there is no package called ‘ggtext’
 fg_tsboxplot(narrowbydtstr(eqtypx,"-2y::"),breaks="regm",normalize="byvar",
         hilightcats="QQQ",title="Equity prices, in regimes")
-
+#> Error in loadNamespace(x): there is no package called ‘ggtext’
 fg_tsboxplot(reerdta,breaks=c(0,0.2,0.5,1),doi="last",orderby="value",
         boxtype="nowhisker",facetform=". ~ REGION",title="Real Eff. Exch Rates")
 

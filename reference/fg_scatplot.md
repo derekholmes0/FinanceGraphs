@@ -105,8 +105,8 @@ fg_scatplot(indata,plotform,type="scatter",datecuts=c(7,66),
 
 - datecuts:
 
-  list of integers (Default `c(7,66)` for days prior to last date to
-  make date classes. (See examples and `doi:recent` as above.)
+  list of integers (Default `c(7,66)` for calendar days prior to last
+  date to make date classes. (See examples and `doi:recent` as above.)
 
 - noscales:
 

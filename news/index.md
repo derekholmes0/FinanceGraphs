@@ -6,28 +6,29 @@
 
 - New graph type
   [`fg_retracegraph()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_retracegraph.md)
-
-- Removed `ggtext` dependency
-
-- [`fg_seasonalstudy()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_seasonalstudy.md)
-  ignores events datasets when a data.table with no rows passed.
-
-- [`fg_RegimeChange()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_RegimeChange.md)
-  more robust against undeterminable confidence intervals, has better
-  coloring.
-
-- Updated internal date maps to fix option expiration error in 2029.
-
 - Added new helper functions
   [`fg_ts_to_drawdowns()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_ts_to_drawdowns.md)
   and
   [`fg_drawdowns_to_events()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_drawdowns_to_events.md)
 
+### Bug fixes
+
+- Removed `ggtext` dependency
+- [`fg_seasonalstudy()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_seasonalstudy.md)
+  ignores events datasets when a data.table with no rows passed.
+- [`fg_RegimeChange()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_RegimeChange.md)
+  more robust against undeterminable confidence intervals, has better
+  coloring.
+- Updated internal date maps to fix option expiration error in 2029.
 - Fixed Initial load of aesthetics so existing aesthetics are merged
   into defaults rather than replacing them.
-
 - [`extenddtstr()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_date_utilities.md)
   now fits largest intersecting range with `mindt` and `maxdt` arguments
+- Coloring fixed for
+  [`fg_tsboxplot()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_tsboxplot.md)
+  when used with `hilightcats` argument.
+- Events in `event_ds` passed to `fgts_sygraphs()` with `NA_` End dates
+  are truncated to the start date.
 
 ## FinanceGraphs 0.9.2
 
