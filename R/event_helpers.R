@@ -239,7 +239,7 @@ fg_cut_to_events<-function(indta,ncutsperside=4,center=0,extend=TRUE,invert=FALS
   colorset <- rbind( data.frame(value=seq(1,ncutsperside),color=grDevices::colorRampPalette(c("#ffffff",tcolors[[2]]),alpha=TRUE)(ncutsperside)),
                     data.frame(value=seq(-ncutsperside,-1),color=grDevices::colorRampPalette(c(tcolors[[1]],"#ffffff"),alpha=TRUE)(ncutsperside)))
   colorset <- data.table(colorset)
-  tmpruns <- colorset[tmpall[,runs_from_value(.SD[,.(DT_ENTRY,value=tmpcat)],addrunlength=TRUE)],on=.(value)][,END_DT_ENTRY:=END_DT_ENTRY+1][]
+  tmpruns <- colorset[tmpall[,fg_runs_from_value(.SD[,.(DT_ENTRY,value=tmpcat)],addrunlength=TRUE)],on=.(value)][,END_DT_ENTRY:=END_DT_ENTRY+1][]
   return(tmpruns)
 }
 
@@ -267,7 +267,9 @@ fg_signal_to_events<-function(signal_df,colormap) {
   colormap <- data.table(colormap)
   setnames(signal_df,colnames(signal_df)[1:2],c("DT_ENTRY","value")) # May have other columns
   setnames(colormap,colnames(colormap)[1:2],c("value","color"))
-  tmpruns <- colormap[runs_from_value(signal_df,addrunlength=TRUE),on=.(value)]
+  signal_df <- signal_df[!is.na(value),][,value:=as.character(value)][]
+  colormap$value <- as.character(colormap$value) # BUg caught by claude
+  tmpruns <- colormap[fg_runs_from_value(signal_df,addrunlength=TRUE),on=.(value)]
   return(tmpruns)
 }
 

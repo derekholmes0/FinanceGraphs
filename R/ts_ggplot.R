@@ -107,7 +107,7 @@ fg_tsboxplot<-function(indt,title="",xlab="",ylab="",
 
   # NEed to get highlights done before doi
   labelcol<-"variable"
-  if(length(s(hilightcats))>0) { # DOenst reorder properly, need to move to front
+  if(length(s(hilightcats))>0) {
     hilightcolor <- fg_get_aesstring("boxplotcat")
     labelcol <- "xlabel"
     labelcolordf <- dtm[,.N,,by=.(variable)][,let(labcolor="black")]
@@ -204,7 +204,9 @@ fg_tsboxplot<-function(indt,title="",xlab="",ylab="",
                             color=fg_get_aesstring("boxplotlast"), linewidth=1.5)
     }
     if( labelcol=="xlabel") {
-      g1 <- g1 +  theme(axis.text.x = element_text(color=labelcolordf$labcolor, size=rel(1.5)))
+      labmap <- setNames(labelcolordf$labcolor,labelcolordf$variable)
+      g1 <- g1 + scale_x_discrete(labels=\(x) paste0("<span style='color:",labmap[x],"'>",x,"</span>"))
+      g1 <- g1 + theme(axis.text.x = ggtext::element_markdown())
     }
     if(flip==TRUE) {
       g1 <- g1+coord_flip(ylim = ycoord)

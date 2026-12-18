@@ -81,7 +81,7 @@
 #' Series are grouped together into bands around a series `series` if their names end as in 'series.lo' or 'series.hi'.  See examples and vignette for details.
 #'
 #' **Events** are dates and date ranges to be highlighted in the graph. Multiple types of events can be strung together in
-#'  semicolon delimited strings. Of the options outlined above, two additional details are
+#'  semicolon delimited strings. Of the options outlined above, three additional details are
 #'
 #'  * `"doi,<category>"` gets events from [fg_get_dates_of_interest()] which can be added to or managed using [fg_update_dates_of_interest()].
 #'  Colors and label placement can be customized as necessary.
@@ -91,9 +91,12 @@
 #' |`<type>`|description|
 #' |:---------------|:------------------|
 #' |`"optex,mo` \| `qtr"` |  Monthly and/or quarterly equity option expiration dates.|
-#' |`"roll"`|IMM CDS roll dates|
+#' |`"roll"`|IMM CDS roll dates (Aliases: `"immroll","rolldates"`)|
 #' |`"daysfromroll"`| Dates with same number of days to the next roll as last date plotted|
 #' |`"doq","doy","bdoy"`| Dates with same day in quarter, in year, or business day of year to the last day plotted|
+#'
+#' * Any event longer than 3 days is shaded rather than shown with a dotted line and a text annotation.  Text annotations may be
+#' added to the beginning of the shaded area  by adding a separate single-date event.
 #'
 #' Events can also be added using a `data.frame` passed via `event_ds` with the following columns:
 #'
@@ -151,7 +154,7 @@
 #' fgts_dygraph(smalldta,events="date,FOMO,2025-01-01,2025-06-01;date,xmas,2025-12-25")
 #'
 #' # Events passed in as data.frames
-#' myevents = data.frame(end_date=as.Date(c("2024-03-10","2024-06-10")),
+#' myevents = data.frame(date_end=as.Date(c("2024-03-10","2024-06-10")),
 #'              date=as.Date(c("2024-01-10","2024-04-10")),
 #'              text=c("range","event"),color=c("green","red"))
 #' fgts_dygraph(smalldta,events="doi,fedmoves",event_ds=myevents)
@@ -405,7 +408,7 @@ fgts_dygraph<-function(indata,title="",xlab="",ylab="",roller="default",bg_opts=
           opttype <- trow[irow,][["a2"]]
           dt_oi <- dttmp[grepl(opttype,optexp),][,.(DT_ENTRY,text=optexp)]
         }
-        if(eventtype=="rolldates") {
+        if(eventtype %in% c("roll","rolldates","immroll")) {
           dt_oi <- dttmp[,.SD[1],by=.(rollpd),][,.(DT_ENTRY,text="cdsroll")]
         }
         if(eventtype %in% c("doy","doq","bdoy","daysfromroll")) {
@@ -430,13 +433,13 @@ fgts_dygraph<-function(indata,title="",xlab="",ylab="",roller="default",bg_opts=
       tevents <- DTappend(tevents,allevents)
     }
     if(nrow( trow<-get_fromlist(elist,"^(dt|date)")  )>0) {  # date,name,dtstart,dtend
-      trow <- trow |> dplyr::mutate(a2=lubridate::as_date(a2),a3=lubridate::as_date(a3))
+      trow <- as.data.table(trow)[,let(a2=lubridate::as_date(a2),a3=lubridate::as_date(a3))]
       for(irow in seq(1,nrow(trow))) {
         this_nm <- fcoal(trow[[irow,"a1"]],"event")
         start_dt <- end_dt <- alldts[which(alldts>=trow[[irow,"a2"]])][1]
         if( lubridate::is.instant(start_dt) ) {
             if( !is.na(trow[[irow,"a3"]]) ) {
-                end_dt <- alldts[which(alldts>=trow[[irow,"a2"]])][1]
+                end_dt <- alldts[which(alldts>=trow[[irow,"a3"]])][1]
             }
             colornm <- fg_get_aesstring(fifelse(end_dt>start_dt,"date_range","date"))
             newevent <- data.table(DT_ENTRY=start_dt,END_DT_ENTRY=end_dt,text=this_nm,loc="bottom",color=colornm)
@@ -452,7 +455,7 @@ fgts_dygraph<-function(indata,title="",xlab="",ylab="",roller="default",bg_opts=
       tevents <- DTappend(tevents,h_annos)
     }
 
-    # "sig,<variable>,<level> colors variable according to whether <variable> is between (-inf,-sig,+sig,Inf) : taken out: Needs runs_from_value
+    # "sig,<variable>,<level> colors variable according to whether <variable> is between (-inf,-sig,+sig,Inf) : taken out:
 
     # Statistical things ==================================
 
@@ -478,13 +481,14 @@ fgts_dygraph<-function(indata,title="",xlab="",ylab="",roller="default",bg_opts=
         dtcols <- utils::head(find_col_bytype(event_ds,lubridate::is.instant,firstonly=FALSE),2)
         dtcolnewnames <- sapply( dtcols, \(x) ifelse(grepl("end",x,ignore.case=TRUE),"END_DT_ENTRY","DT_ENTRY"))
         setnames(event_ds,dtcols,dtcolnewnames)
+        event_ds <- event_ds[,let(END_DT_ENTRY=fcoal(END_DT_ENTRY,DT_ENTRY))] # Caught by  claude
         # Narrow dates either to strictly inbetween, or with overlaps:  Using new foverlaps function
         if("END_DT_ENTRY" %in% colnames(event_ds)) {
           if( nrow(event_ds[END_DT_ENTRY<DT_ENTRY,])>0 ) {
             stop("fgts_dygraph: >>>>>>>>>>> ERROR: Event data set with end < start")
           }
           setkeyv(event_ds,c("DT_ENTRY","END_DT_ENTRY"))
-          event_ds <- foverlaps(data.table(DT_ENTRY=dtlimits[1],END_DT_ENTRY=dtlimits[2]), event_ds)
+          event_ds <- foverlaps(data.table(DT_ENTRY=dtlimits[1],END_DT_ENTRY=fcoal(dtlimits[2],dtlimits[1])), event_ds)
           event_ds <- event_ds[,let(DT_ENTRY=pmax(DT_ENTRY,i.DT_ENTRY),END_DT_ENTRY=pmin(END_DT_ENTRY,i.END_DT_ENTRY))]
           event_ds <- event_ds[,.SD,.SDcols=!patterns('^i.')]
         }

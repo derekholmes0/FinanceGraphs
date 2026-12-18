@@ -122,7 +122,7 @@ Colors can be managed using \code{\link[=fg_update_aes]{fg_update_aes()}} and wi
 Series are grouped together into bands around a series \code{series} if their names end as in 'series.lo' or 'series.hi'.  See examples and vignette for details.
 
 \strong{Events} are dates and date ranges to be highlighted in the graph. Multiple types of events can be strung together in
-semicolon delimited strings. Of the options outlined above, two additional details are
+semicolon delimited strings. Of the options outlined above, three additional details are
 \itemize{
 \item \code{"doi,<category>"} gets events from \code{\link[=fg_get_dates_of_interest]{fg_get_dates_of_interest()}} which can be added to or managed using \code{\link[=fg_update_dates_of_interest]{fg_update_dates_of_interest()}}.
 Colors and label placement can be customized as necessary.
@@ -135,6 +135,10 @@ Colors and label placement can be customized as necessary.
    \verb{"doq","doy","bdoy"} \tab Dates with same day in quarter, in year, or business day of year to the last day plotted \cr
 }
 
+\itemize{
+\item Any event longer than 3 days is shaded rather than shown with a dotted line and a text annotation.  Text annotations may be
+added to the beginning of the shaded area  by adding a separate single-date event.
+}
 
 Events can also be added using a \code{data.frame} passed via \code{event_ds} with the following columns:\tabular{llc}{
    column \tab description \tab type \cr
@@ -195,7 +199,7 @@ fgts_dygraph(smalldta,events="doi,regm;doi,fedmoves")
 fgts_dygraph(smalldta,events="date,FOMO,2025-01-01,2025-06-01;date,xmas,2025-12-25")
 
 # Events passed in as data.frames
-myevents = data.frame(end_date=as.Date(c("2024-03-10","2024-06-10")),
+myevents = data.frame(date_end=as.Date(c("2024-03-10","2024-06-10")),
              date=as.Date(c("2024-01-10","2024-04-10")),
              text=c("range","event"),color=c("green","red"))
 fgts_dygraph(smalldta,events="doi,fedmoves",event_ds=myevents)

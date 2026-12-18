@@ -63,7 +63,7 @@
 #' removes confidence bands.
 #'
 #' @param noscales String to suppress guides with any of `<color|size|symbol>`
-#' @param datecuts list of integers (Default `c(7,66)` for days prior to last date to make date classes. (See examples and `doi:recent` as above.)
+#' @param datecuts list of integers (Default `c(7,66)` for calendar days prior to last date to make date classes. (See examples and `doi:recent` as above.)
 #' @param xdecoration,ydecoration 2 element string list to add to either side of an axis label.
 #' @param annotatecorners 4 element string list to add notes to each of 4 quadrants of the graph.  See examples.
 #' @param tsize default text size (with some scaled variations for graph parts such as titles)

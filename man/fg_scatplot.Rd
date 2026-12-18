@@ -68,7 +68,7 @@ Other annotations:
 if \code{noeqn} is part of the string, equations are suppressed.  If \code{one} is part of the string, no subcategories are used. `nofill``
 removes confidence bands.}
 
-\item{datecuts}{list of integers (Default \code{c(7,66)} for days prior to last date to make date classes. (See examples and \code{doi:recent} as above.)}
+\item{datecuts}{list of integers (Default \code{c(7,66)} for calendar days prior to last date to make date classes. (See examples and \code{doi:recent} as above.)}
 
 \item{noscales}{String to suppress guides with any of \verb{<color|size|symbol>}}
 

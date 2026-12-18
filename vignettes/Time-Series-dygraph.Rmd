@@ -465,11 +465,11 @@ fgts_dygraph(eqtypx, title="Stock Prices, new colors", annotations="last,label",
 ```
 
 To just change series colors temporarily in a session (and not save them
-for future use, you can use `fg_update_line_colors()` as in the next
+for future use, you can use `fg_update_line_colors()` without persistence, as in the next
 example
 
 ```{r}
-fg_update_line_colors(c("gray30","gray30","red","gray30"))
+fg_update_line_colors(c("gray30","gray30","red","gray30"), persist=FALSE)
 fgts_dygraph(eqtypx, title="Stock Prices, line colors", annotations="last,label",rebase=",100",bg_opts="grid,none")
 ```
 

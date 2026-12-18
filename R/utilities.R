@@ -249,18 +249,16 @@ coalesce_DT_byentry<-function(DT1,DT2) { # Adds columns as necessary, either row
 #coalesce_DT(DT1,DT21)
 #coalesce_DT(DT1,DT2n)
 
-runs_from_value <- function(indta, addrunlength=FALSE) {
+fg_runs_from_value <- function(indta, addrunlength=FALSE) {
   '.' <- DT_ENTRY <- N <- value <- END_DT_ENTRY <- runasnum <- NULL
   if(!data.table::is.data.table(indta)) { indta <- data.table::data.table(indta) }
   if(nrow(indta[,.N,by=.(DT_ENTRY)][N>1])>0) {
-    stop("runs_from_value needs one observation per date") }
-  levs <- indta[,.(runasnum=max(as.numeric(value))),by=.(value)]
-  rlenc <- rle(as.numeric(indta[["value"]]))
-  runs1 <- data.table::data.table(END_DT_ENTRY=indta[cumsum(rlenc$lengths),]$DT_ENTRY, runasnum=(rlenc$values))
+    stop("fg_runs_from_value needs one observation per date") }
+  rlenc <- rle(indta[["value"]])
+  runs1 <- data.table::data.table(END_DT_ENTRY=indta[cumsum(rlenc$lengths),]$DT_ENTRY, value=rlenc$values)
   runs1 <- runs1[,let(DT_ENTRY=data.table::shift(END_DT_ENTRY,n=1,type="lag")+1)]
   runs1[1,"DT_ENTRY"] <- indta[1,"DT_ENTRY"]
   if(addrunlength) { runs1$runlen <- rlenc$lengths }
-  runs1 <- levs[runs1,on=.(runasnum)][!is.na(value)][,let(runasnum=NULL)]
   return(runs1[])
 }
 

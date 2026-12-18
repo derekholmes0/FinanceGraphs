@@ -3,16 +3,18 @@
 ## New Functionality
 
 * New graph type `fg_retracegraph()`
+* Added new helper functions `fg_ts_to_drawdowns()` and `fg_drawdowns_to_events()`
 
+## Bug fixes
 
 * Removed `ggtext` dependency
 * `fg_seasonalstudy()` ignores events datasets when a data.table with no rows passed.
 * `fg_RegimeChange()` more robust against undeterminable confidence intervals, has better coloring.
 * Updated internal date maps to fix option expiration error in 2029.
-* Added new helper functions `fg_ts_to_drawdowns()` and `fg_drawdowns_to_events()`
 * Fixed Initial load of aesthetics so existing aesthetics are merged into defaults rather than replacing them.
 * `extenddtstr()` now fits largest intersecting range with `mindt` and `maxdt` arguments
-
+* Coloring fixed for `fg_tsboxplot()` when used with `hilightcats` argument.
+* Events in `event_ds` passed to `fgts_sygraphs()` with `NA_` End dates are truncated to the start date.
 
 # FinanceGraphs 0.9.2
 

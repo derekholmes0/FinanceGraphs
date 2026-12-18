@@ -3,7 +3,7 @@
 #' @description Flexible and general seasonality graphs.
 #' @param indta A data.frame with at least one date column and a numeric column with the name given by `yvar`
 #' @param seasonaltype (default: `"yr"`) A string denoting the periodicity of the analysis, must be in one of
-#' `c("yr","qtr","mo","wk","IMMroll","optmo","optqtr")`.  Not used if `seasonaldateset` is specified instead
+#' `c("yr","qtr","mo","wk","immroll","optmo","optqtr")`.  Not used if `seasonaldateset` is specified instead
 #' @param seasonaldateset (default:NULL) An optional dataset with two columns: A Date column defining each period, and possibly a character
 #' variable with a period identifier.
 #' @param day_offset (default: 0) Number of days (determined by bdaysonly) to offset each period.  Applies only to `c("yr","qtr","mo","wk")`
@@ -40,7 +40,7 @@
 #' @examples
 #' require(data.table)
 #' assetcols <- c("EEM","IBM","QQQ","TLT")
-#' eqtyidx<-eqtyrtn[,(assetcols):=lapply(.SD,\(x) 100*(exp(cumsum(fcoalesce(x,0))))),
+#' eqtyidx<-copy(eqtyrtn)[,(assetcols):=lapply(.SD,\(x) 100*(exp(cumsum(fcoalesce(x,0))))),
 #'             .SDcols=assetcols]
 #' fg_seasonalstudy(eqtyidx,yvar="TLT",seasonaltype="yr",normalize="index",projectfwd="mean")
 #' # Earnings seasons
