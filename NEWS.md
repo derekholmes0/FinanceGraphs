@@ -4,7 +4,7 @@
 
 * New graph type `fg_retracegraph()`
 * Added new helper functions `fg_ts_to_drawdowns()` and `fg_drawdowns_to_events()`
-* Added `skills.md` and refernce files for LLM integeration
+* Added `skills.md` and reference files for LLM integration
 
 ## Bug fixes
 

@@ -106,7 +106,7 @@
 #'  \item{value}{Index of Real Effective Exchange Rates}
 #' }
 #'
-#' @source <https://imf.org>
+#' @source <https://www.imf.org/en/home>
 "reerdta"
 
 #' Ratings Database
