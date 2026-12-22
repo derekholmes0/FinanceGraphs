@@ -1,6 +1,6 @@
 # Changelog
 
-## FinanceGraphs 0.9.3
+## FinanceGraphs 0.9.4
 
 ### New Functionality
 
@@ -10,6 +10,7 @@
   [`fg_ts_to_drawdowns()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_ts_to_drawdowns.md)
   and
   [`fg_drawdowns_to_events()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_drawdowns_to_events.md)
+- Added `skills.md` and refernce files for LLM integeration
 
 ### Bug fixes
 

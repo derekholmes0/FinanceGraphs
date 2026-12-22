@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">FinanceGraphs</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -153,17 +153,17 @@
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">fg_tsboxplot</span><span class="op">(</span><span class="va">eqtypx</span>,breaks<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">7</span>,<span class="fl">30</span>,<span class="fl">360</span><span class="op">)</span>,normalize<span class="op">=</span><span class="st">"byvar"</span>,hilightcats<span class="op">=</span><span class="st">"QQQ"</span>,</span></span>
 <span class="r-in"><span>       title<span class="op">=</span><span class="st">"Equity prices, within ranges"</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in loadNamespace(x):</span> there is no package called ‘ggtext’</span>
+<span class="r-plt img"><img src="fg_tsboxplot-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu">fg_tsboxplot</span><span class="op">(</span><span class="fu"><a href="fg_date_utilities.html">narrowbydtstr</a></span><span class="op">(</span><span class="va">eqtypx</span>,<span class="st">"-2y::"</span><span class="op">)</span>,breaks<span class="op">=</span><span class="st">"regm"</span>,normalize<span class="op">=</span><span class="st">"byvar"</span>,</span></span>
 <span class="r-in"><span>        hilightcats<span class="op">=</span><span class="st">"QQQ"</span>,title<span class="op">=</span><span class="st">"Equity prices, in regimes"</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in loadNamespace(x):</span> there is no package called ‘ggtext’</span>
+<span class="r-plt img"><img src="fg_tsboxplot-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu">fg_tsboxplot</span><span class="op">(</span><span class="va">reerdta</span>,breaks<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">0.2</span>,<span class="fl">0.5</span>,<span class="fl">1</span><span class="op">)</span>,doi<span class="op">=</span><span class="st">"last"</span>,orderby<span class="op">=</span><span class="st">"value"</span>,</span></span>
 <span class="r-in"><span>        boxtype<span class="op">=</span><span class="st">"nowhisker"</span>,facetform<span class="op">=</span><span class="st">". ~ REGION"</span>,title<span class="op">=</span><span class="st">"Real Eff. Exch Rates"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="fg_tsboxplot-1.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="fg_tsboxplot-3.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu">fg_tsboxplot</span><span class="op">(</span><span class="va">reerdta</span>,breaks<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">0.2</span>,<span class="fl">0.5</span>,<span class="fl">1</span><span class="op">)</span>,doi<span class="op">=</span><span class="st">"last"</span>,orderby<span class="op">=</span><span class="st">"value"</span>,</span></span>
 <span class="r-in"><span>        addline<span class="op">=</span><span class="st">"last"</span>,boxtype<span class="op">=</span><span class="st">"violin"</span>,title<span class="op">=</span><span class="st">"Real Eff. Exch Rates (Violin)"</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> `geom_smooth()` using method = 'loess' and formula = 'y ~ x'</span>
-<span class="r-plt img"><img src="fg_tsboxplot-2.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="fg_tsboxplot-4.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

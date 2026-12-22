@@ -38,7 +38,7 @@ fg_seasonalstudy(
 
   (default: `"yr"`) A string denoting the periodicity of the analysis,
   must be in one of
-  `c("yr","qtr","mo","wk","IMMroll","optmo","optqtr")`. Not used if
+  `c("yr","qtr","mo","wk","immroll","optmo","optqtr")`. Not used if
   `seasonaldateset` is specified instead
 
 - seasonaldateset:
