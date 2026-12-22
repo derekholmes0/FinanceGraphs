@@ -7,7 +7,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/derekholmes0/FinanceGraphs/blob/master/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/derekholmes0/FinanceGraphs/blob/v1.0.0/DESCRIPTION)
 
 Holmes D (2026). *FinanceGraphs: Flexible Graphs for Analysis of
 Financial Data and Time Series*. R package version 1.0.0,
