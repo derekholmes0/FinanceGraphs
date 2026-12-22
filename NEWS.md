@@ -1,4 +1,4 @@
-# FinanceGraphs 0.9.4
+# FinanceGraphs 1.0.0
 
 ## New Functionality
 
