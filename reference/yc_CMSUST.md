@@ -25,8 +25,8 @@ year, 10 year and 30 year
 
 - value:
 
-  Annualized Percent interest rae
+  Annualized Percent interest rate
 
 ## Source
 
-<https://fred.stlouisfed.org/>
+<https://www.federalreserve.gov/>

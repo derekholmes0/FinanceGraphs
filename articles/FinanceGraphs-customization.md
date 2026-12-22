@@ -185,7 +185,7 @@ head(oldcolors <- fg_get_aes("lines"),3)
 oldcolors[c(1,2,3),"value"] <- alpha("blue", c(1,0.6,0.3))
 # Note that we still keep "category" as "lines".  To add a new set, use a different name.
 fg_update_aes( oldcolors )
-#> Saved aesthetic updates to /home/runner/.cache/R/FinanceGraphs/fg_aes.RD
+#> Saved all aesthetic updates to /home/runner/.cache/R/FinanceGraphs/fg_aes.RD
 fg_display_colors("lines")
 ```
 
@@ -208,7 +208,7 @@ own `"category"`:
 oldcolors[c(1,2,3),"value"] <- alpha("red", c(1,0.6,0.3))
 oldcolors[c(1,2,3),"category"] <- rep("MyNewColors",3)
 fg_update_aes( oldcolors )
-#> Saved aesthetic updates to /home/runner/.cache/R/FinanceGraphs/fg_aes.RD
+#> Saved all aesthetic updates to /home/runner/.cache/R/FinanceGraphs/fg_aes.RD
 fg_scatplot(exampledta,"y ~ x + color:id,MyNewColors",title="with new colors",psize=6)
 ```
 

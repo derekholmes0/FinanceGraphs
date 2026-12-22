@@ -43,6 +43,9 @@
   [`fg_update_dates_of_interest()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_dates_of_interest.md)
   : Maintain Aethestics and Dates of Interest
 
+- [`fg_drawdowns_to_events()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_drawdowns_to_events.md)
+  : Adds drawdown shading to time series graphs
+
 - [`fg_eventStudy()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_eventStudy.md)
   : Event Studies graphs
 
@@ -51,6 +54,9 @@
 
 - [`fg_prophet()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_prophet.md)
   : Add forecasts from the prophet package
+
+- [`fg_retracegraph()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_retracegraph.md)
+  : Retracement Graphs
 
 - [`fg_scatplot()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_scatplot.md)
   : Flexible and easy scatterplot generator, with time specific
@@ -69,6 +75,9 @@
   : Add a synchronizing identifier for dygraphs used in Shiny or
   Markdown contexts
 
+- [`fg_ts_to_drawdowns()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_ts_to_drawdowns.md)
+  : fg_ts_to_drawdowns
+
 - [`fg_tsboxplot()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_tsboxplot.md)
   : Boxplots to summarize time series
 
@@ -79,6 +88,7 @@
 
 - [`fg_get_aes()`](https://derekholmes0.github.io/FinanceGraphs/reference/get_constants.md)
   [`fg_get_aesstring()`](https://derekholmes0.github.io/FinanceGraphs/reference/get_constants.md)
+  [`fg_get_aesvalue()`](https://derekholmes0.github.io/FinanceGraphs/reference/get_constants.md)
   [`fg_display_colors()`](https://derekholmes0.github.io/FinanceGraphs/reference/get_constants.md)
   [`fg_print_aes_list()`](https://derekholmes0.github.io/FinanceGraphs/reference/get_constants.md)
   [`fg_get_datemap()`](https://derekholmes0.github.io/FinanceGraphs/reference/get_constants.md)

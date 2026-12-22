@@ -1,12 +1,13 @@
 # Get aesthetic sets used in graphs
 
 `fg_get_aes()` gets aethestic `data.frame` for use in graphs.
-`fg_get_aesstring()` takes a column from the `data.frame` retrieved by
-`fg_get_aes()` `fg_print_aes_list()` prints names of aesthetics used
-internally in FinanceGraph functions. `fg_display_colors()` Shows a plot
-with current colors. `fg_get_datemap()` returns a data.table of all
-dates and date mappings `fg_current_theme()` returns the current
-`ggplot2` theme used for scatter plots.
+`fg_get_aesstring()` returns the text value(s) for a named
+aesthetic.` `fg_get_aesvalue()` returns attext or numeric value for a named aesthetic.`
+`fg_print_aes_list()` prints names of aesthetics used internally in
+FinanceGraph functions. `fg_display_colors()` Shows a plot with current
+colors. `fg_get_datemap()` returns a data.table of all dates and date
+mappings `fg_current_theme()` returns the current `ggplot2` theme used
+for scatter plots.
 
 ## Usage
 
@@ -14,6 +15,13 @@ dates and date mappings `fg_current_theme()` returns the current
 fg_get_aes(item = "", n_max = NA_integer_, asdataframe = FALSE)
 
 fg_get_aesstring(
+  item = "",
+  n_max = NA_integer_,
+  toget = "value",
+  rtnifnotfound = FALSE
+)
+
+fg_get_aesvalue(
   item = "",
   n_max = NA_integer_,
   toget = "value",

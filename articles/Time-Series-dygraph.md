@@ -1,4 +1,7 @@
-# Time-Series-dygraph
+# 
+
+consu— title: “Time-Series-dygraph” output: rmarkdown::html_vignette
+vignette: \> % % % —
 
 ``` r
 
@@ -258,10 +261,10 @@ fg_get_dates_of_interest("fedmoves|regm") |> group_by(category) |> slice_tail(n=
 #> # Groups:   category [2]
 #>   category eventid   eventid2 DT_ENTRY   END_DT_ENTRY color strokePattern loc  
 #>   <chr>    <chr>     <chr>    <date>     <date>       <chr> <chr>         <chr>
-#> 1 fedmoves F:-25     rt:4     2025-10-29 2025-10-29   NA    NA            NA   
-#> 2 fedmoves F:-25     rt:3.75  2025-12-10 2025-12-10   NA    NA            NA   
+#> 1 fedmoves F:-25     rt:3.75  2025-12-10 2025-12-10   NA    NA            NA   
+#> 2 fedmoves F:+25     rt:7     2026-09-16 2026-09-16   NA    NA            NA   
 #> 3 regm     InfPrint- NA       2026-06-04 2026-06-10   NA    NA            NA   
-#> 4 regm     Peace+    NA       2026-06-11 2026-06-15   NA    NA            NA
+#> 4 regm     AI+       NA       2026-06-11 2026-10-07   NA    NA            NA
 ```
 
 New data can be added easily. We can add new events (e.g a FOMC move in
@@ -277,8 +280,8 @@ fg_update_dates_of_interest(newdoi)
 #> NULL
 fg_get_dates_of_interest("fedmoves") |> dplyr::slice_tail(n=2) |> as.data.frame()
 #>   category eventid eventid2   DT_ENTRY END_DT_ENTRY color strokePattern  loc
-#> 1 fedmoves   F:-25  rt:3.75 2025-12-10   2025-12-10  <NA>          <NA> <NA>
-#> 2 fedmoves   F:-50     <NA> 2026-06-16   2026-06-16  <NA>          <NA> <NA>
+#> 1 fedmoves   F:-50     <NA> 2026-06-16   2026-06-16  <NA>          <NA> <NA>
+#> 2 fedmoves   F:+25     rt:7 2026-09-16   2026-09-16  <NA>          <NA> <NA>
 ```
 
 - **Seasonal factors** : Regularly recurring dates can also be added.
@@ -408,6 +411,9 @@ fgts_dygraph(eqtypx[,.(date,EEM)],dtstartfrac=0.6,roller=1,title="5/20 MA positi
 suppressPackageStartupMessages(require(tidyquant))
 all_events <- rbindlist(list(fg_tq_divs(c("IBM")),earnings_ibm |> fg_av_earnings() ))
 fgts_dygraph(eqtypx[,.(date,QQQ,IBM)],title="With earnings and divs",dtstartfrac=0.8,event_ds=all_events)
+#> Warning in `[.data.table`(event_ds, , let(END_DT_ENTRY = fcoal(END_DT_ENTRY, :
+#> Tried to assign NULL to column 'END_DT_ENTRY', but this column does not exist
+#> to remove
 ```
 
 Note that mutiple event sets can be used with `rbind`, and the color of
@@ -518,7 +524,7 @@ To use graduated colors instead of the defaults chosen by the package:
 suppressPackageStartupMessages(require(RColorBrewer))
 newcolors <- mycolors |> mutate(value = rev(RColorBrewer::brewer.pal(8,"GnBu"))[1:4])
 fg_update_aes(newcolors, persist=TRUE )
-#> Saved aesthetic updates to /home/runner/.cache/R/FinanceGraphs/fg_aes.RD
+#> Saved all aesthetic updates to /home/runner/.cache/R/FinanceGraphs/fg_aes.RD
 fg_get_aes("lines",n_max=4)
 #>    category variable  type   value const used                     helpstr
 #> 1:    lines      D01 color #08589E        all Low cardinality line colors
@@ -537,12 +543,11 @@ fgts_dygraph(eqtypx, title="Stock Prices, new colors", annotations="last,label",
 To just change series colors temporarily in a session (and not save them
 for future use, you can use
 [`fg_update_line_colors()`](https://derekholmes0.github.io/FinanceGraphs/reference/set_constants.md)
-as in the next example
+without persistence, as in the next example
 
 ``` r
 
-fg_update_line_colors(c("gray30","gray30","red","gray30"))
-#> Saved aesthetic updates to /home/runner/.cache/R/FinanceGraphs/fg_aes.RD
+fg_update_line_colors(c("gray30","gray30","red","gray30"), persist=FALSE)
 fgts_dygraph(eqtypx, title="Stock Prices, line colors", annotations="last,label",rebase=",100",bg_opts="grid,none")
 ```
 
@@ -573,19 +578,18 @@ fg_update_dates_of_interest(newdoi)
 #> NULL
 tail(fg_get_dates_of_interest("fedmoves"),2)  |> as.data.frame()
 #>   category eventid eventid2   DT_ENTRY END_DT_ENTRY color strokePattern  loc
-#> 1 fedmoves   F:-25  rt:3.75 2025-12-10   2025-12-10  <NA>          <NA> <NA>
-#> 2 fedmoves   F:-50     <NA> 2026-06-16   2026-06-16  <NA>          <NA> <NA>
+#> 1 fedmoves   F:-50     <NA> 2026-06-16   2026-06-16  <NA>          <NA> <NA>
+#> 2 fedmoves   F:+25     rt:7 2026-09-16   2026-09-16  <NA>          <NA> <NA>
 ```
 
 Entire new categories can be added. Here are a few examples:
 
 #### Recession Indicators
 
-Adding recession indicators from
-[FRED](https://fred.stlouisfed.org/series/RECPROUSM156N). FRED has a
-monthly probability of recession indicator. Mapping that indicator to a
-yes/no series using a 7pct threhold, we can add recession events using
-the event helper
+Adding recession indicators from FRED (See fred.stlouisfed.org) series
+`RECPROUSM156N`. FRED has a monthly probability of recession indicator.
+Mapping that indicator to a yes/no series using a 7pct threhold, we can
+add recession events using the event helper
 [`fg_signal_to_events()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_signal_to_events.md):
 
 ``` r
@@ -616,8 +620,8 @@ fg_update_dates_of_interest(newevents[!color=="grey"]) # Only add real moves
 #> NULL
 tail(newevents,2)
 #>    category eventid   DT_ENTRY color
-#> 1:    COPOM    15.0 2025-12-10  grey
-#> 2:    COPOM    15.0 2026-01-28  grey
+#> 1:    COPOM    14.0 2026-08-05  blue
+#> 2:    COPOM    13.8 2026-09-16  blue
 ```
 
 and use it easily with just a text argument to `events`.

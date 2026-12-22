@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">FinanceGraphs</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.21</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -19,7 +19,7 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/FinanceGraphs-customization.html">FinanceGraphs-Customization</a></li>
-    <li><a class="dropdown-item" href="../articles/Time-Series-dygraph.html">Time-Series-dygraph</a></li>
+    <li><a class="dropdown-item" href="../articles/Time-Series-dygraph.html">UNKNOWN TITLE</a></li>
     <li><a class="dropdown-item" href="../articles/Time-Series-scatterplot.html">Time-Series-scatterplot</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -35,17 +35,34 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/derekholmes0/FinanceGraphs/blob/v0.9.21/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/derekholmes0/FinanceGraphs/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.9.21" id="financegraphs-0921">FinanceGraphs 0.9.21<a class="anchor" aria-label="anchor" href="#financegraphs-0921"></a></h2><p class="text-muted">CRAN release: 2026-08-28</p>
+<h2 class="pkg-version" data-toc-text="1.0.0" id="financegraphs-100">FinanceGraphs 1.0.0<a class="anchor" aria-label="anchor" href="#financegraphs-100"></a></h2>
+<div class="section level3">
+<h3 id="new-functionality-1-0-0">New Functionality<a class="anchor" aria-label="anchor" href="#new-functionality-1-0-0"></a></h3>
+<ul><li>New graph type <code><a href="../reference/fg_retracegraph.html">fg_retracegraph()</a></code>
+</li>
+<li>Added new helper functions <code><a href="../reference/fg_ts_to_drawdowns.html">fg_ts_to_drawdowns()</a></code> and <code><a href="../reference/fg_drawdowns_to_events.html">fg_drawdowns_to_events()</a></code>
+</li>
+<li>Added <code>skills.md</code> and reference files for LLM integration</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-1-0-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-0-0"></a></h3>
 <ul><li>Removed <code>ggtext</code> dependency</li>
 <li>
 <code><a href="../reference/fg_seasonalstudy.html">fg_seasonalstudy()</a></code> ignores events datasets when a data.table with no rows passed.</li>
 <li>
 <code><a href="../reference/fg_RegimeChange.html">fg_RegimeChange()</a></code> more robust against undeterminable confidence intervals, has better coloring.</li>
+<li>Updated internal date maps to fix option expiration error in 2029.</li>
+<li>Fixed Initial load of aesthetics so existing aesthetics are merged into defaults rather than replacing them.</li>
+<li>
+<code><a href="../reference/fg_date_utilities.html">extenddtstr()</a></code> now fits largest intersecting range with <code>mindt</code> and <code>maxdt</code> arguments</li>
+<li>Coloring fixed for <code><a href="../reference/fg_tsboxplot.html">fg_tsboxplot()</a></code> when used with <code>hilightcats</code> argument.</li>
+<li>Events in <code>event_ds</code> passed to <code>fgts_sygraphs()</code> with <code>NA_</code> End dates are truncated to the start date.</li>
 </ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.2" id="financegraphs-092">FinanceGraphs 0.9.2<a class="anchor" aria-label="anchor" href="#financegraphs-092"></a></h2><p class="text-muted">CRAN release: 2026-08-21</p>
 <div class="section level3">
@@ -99,7 +116,7 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.6.0" id="financegraphs-060">FinanceGraphs 0.6.0<a class="anchor" aria-label="anchor" href="#financegraphs-060"></a></h2>
 <ul><li>
-<code><a href="../reference/fg_scatplot.html">fg_scatplot()</a></code> new function</li>
+<code><a href="../reference/fg_scatplot.html">fg_scatplot()</a></code> new function 3</li>
 </ul></div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
