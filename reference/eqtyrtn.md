@@ -36,7 +36,7 @@ A tibble with 2529 observations and 6 columns
 
 - p_TLT_QQQ:
 
-  Rolling 66 business day regression of TLT on QQQ p.value
+  ROlling 66 business day regression of TLT on QQQ p.value
 
 - ibmdiv:
 

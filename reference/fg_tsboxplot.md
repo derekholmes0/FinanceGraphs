@@ -120,8 +120,7 @@ fg_tsboxplot(indt,title="",xlab="",ylab="",
 
 - legend:
 
-  (Default `"insidetop"`). Where to put legend. Choices are
-  `c("inside","insidebottomleft","insidebottom","insidebottomright", "insidetopleft","insidetop","insidetopright","top","topleft","topright","bottom","bottomleft","bottomright","right","left","none")`
+  (Default `"insidetop"`) Where to put the legend
 
 - meltvar:
 

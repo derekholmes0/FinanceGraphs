@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">FinanceGraphs</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.21</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -19,7 +19,7 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/FinanceGraphs-customization.html">FinanceGraphs-Customization</a></li>
-    <li><a class="dropdown-item" href="../articles/Time-Series-dygraph.html">UNKNOWN TITLE</a></li>
+    <li><a class="dropdown-item" href="../articles/Time-Series-dygraph.html">Time-Series-dygraph</a></li>
     <li><a class="dropdown-item" href="../articles/Time-Series-scatterplot.html">Time-Series-scatterplot</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -35,7 +35,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Flexible Seasonality Graphs</h1>
-      <small class="dont-index">Source: <a href="https://github.com/derekholmes0/FinanceGraphs/blob/master/R/seas_ggplot.R" class="external-link"><code>R/seas_ggplot.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/derekholmes0/FinanceGraphs/blob/v0.9.21/R/seas_ggplot.R" class="external-link"><code>R/seas_ggplot.R</code></a></small>
       <div class="d-none name"><code>fg_seasonalstudy.Rd</code></div>
     </div>
 
@@ -77,7 +77,7 @@
 
 <dt id="arg-seasonaltype">seasonaltype<a class="anchor" aria-label="anchor" href="#arg-seasonaltype"></a></dt>
 <dd><p>(default: <code>"yr"</code>) A string denoting the periodicity of the analysis, must be in one of
-<code>c("yr","qtr","mo","wk","immroll","optmo","optqtr")</code>.  Not used if <code>seasonaldateset</code> is specified instead</p></dd>
+<code>c("yr","qtr","mo","wk",IMMroll","optmo","optqtr")</code>.  Not used if <code>seasonaldataset</code> is specified instead</p></dd>
 
 
 <dt id="arg-seasonaldateset">seasonaldateset<a class="anchor" aria-label="anchor" href="#arg-seasonaldateset"></a></dt>
@@ -102,7 +102,7 @@ variable with a period identifier.</p></dd>
 
 
 <dt id="arg-projectfwd">projectfwd<a class="anchor" aria-label="anchor" href="#arg-projectfwd"></a></dt>
-<dd><p>(default "")  Project forward based on same number of days in seaonal period.  Default is no projection.</p><table class="table table"><tr><td>Value</td><td>Description</td></tr><tr><td><code>mean</code></td><td>Use mean (by days in seasonal period) of each cumulative percentage change from the start of the period</td></tr><tr><td><code>weighted</code></td><td>Weight previous period cumulative percantge change with an expoential decay using <code>projfwd_wt</code> ** (Periods back)</td></tr></table></dd>
+<dd><p>(default "")  Project forward based on same number of days in seaonal period.  Default is no projection.</p><table class="table table"><tr><td><code>normalize</code></td><td>Description</td></tr><tr><td><code>mean</code></td><td>Use mean (by days in seasonal period) of each cumulative percentage change from the start of the period</td></tr><tr><td><code>weighted</code></td><td>Weight previous period cumulative percantge change with an expoential decay using <code>projfwd_wt</code> ** (Periods back)</td></tr></table></dd>
 
 
 <dt id="arg-projfwd-wt">projfwd_wt<a class="anchor" aria-label="anchor" href="#arg-projfwd-wt"></a></dt>
@@ -151,12 +151,16 @@ this would redact the 366th day of the year.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>a <code><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot()</a></code> object displaying seasonality</p>
     </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>Seasonality Graphs</p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">require</a></span><span class="op">(</span><span class="va"><a href="https://r-datatable.com" class="external-link">data.table</a></span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">assetcols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"EEM"</span>,<span class="st">"IBM"</span>,<span class="st">"QQQ"</span>,<span class="st">"TLT"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">eqtyidx</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/pkg/data.table/man/copy.html" class="external-link">copy</a></span><span class="op">(</span><span class="va">eqtyrtn</span><span class="op">)</span><span class="op">[</span>,<span class="op">(</span><span class="va">assetcols</span><span class="op">)</span><span class="op">:=</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">.SD</span>,\<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fl">100</span><span class="op">*</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cumsum.html" class="external-link">cumsum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/data.table/man/coalesce.html" class="external-link">fcoalesce</a></span><span class="op">(</span><span class="va">x</span>,<span class="fl">0</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span><span class="va">eqtyidx</span><span class="op">&lt;-</span><span class="va">eqtyrtn</span><span class="op">[</span>,<span class="op">(</span><span class="va">assetcols</span><span class="op">)</span><span class="op">:=</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">.SD</span>,\<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fl">100</span><span class="op">*</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cumsum.html" class="external-link">cumsum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/data.table/man/coalesce.html" class="external-link">fcoalesce</a></span><span class="op">(</span><span class="va">x</span>,<span class="fl">0</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>            .SDcols<span class="op">=</span><span class="va">assetcols</span><span class="op">]</span></span></span>
 <span class="r-in"><span><span class="fu">fg_seasonalstudy</span><span class="op">(</span><span class="va">eqtyidx</span>,yvar<span class="op">=</span><span class="st">"TLT"</span>,seasonaltype<span class="op">=</span><span class="st">"yr"</span>,normalize<span class="op">=</span><span class="st">"index"</span>,projectfwd<span class="op">=</span><span class="st">"mean"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="fg_seasonalstudy-1.png" alt="" width="700" height="433"></span>

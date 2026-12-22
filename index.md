@@ -179,7 +179,6 @@ are:
 
 | Function | Description |
 |:---|:---|
-| [`fg_drawdowns_to_events()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_drawdowns_to_events.md) | Add colored ranges for drawdowns or extreme returns over rolling windows |
 | [`fg_findTurningPoints()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_findTurningPoints.md) | Statistically identify turning points in a series |
 | [`fg_ratingsEvents()`](https://derekholmes0.github.io/FinanceGraphs/reference/Event_Helpers.md) | Add colored ranges based on analyst credit ratings |
 | [`fg_cut_to_events()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_cut_to_events.md) | “Cut” a univariate series into colored bands, with two different colors for positive and negative values |
@@ -199,8 +198,8 @@ to show the transition.
 
 head(example_fcst_set,2)
 #>          date    QQQ.f  QQQ.flo  QQQ.fhi    IBM.f  IBM.flo  IBM.fhi
-#> 1: 2026-08-25 706.7582 696.9227 716.5938 231.0405 223.7059 238.3750
-#> 2: 2026-08-26 706.7582 693.2780 720.2384 231.0405 220.6668 241.4141
+#> 1: 2026-08-13 723.3784 713.5460 733.2107 235.9802 228.4980 243.4625
+#> 2: 2026-08-14 723.3784 709.9055 736.8512 235.9802 225.3977 246.5628
 fgts_dygraph(smalldta,title="With Forecasts", dtstartfrac=0.7,forecast_ds=example_fcst_set)
 ```
 
@@ -209,7 +208,7 @@ data](reference/figures/README-Forecasts1-1.png)
 
 Like events, forecasts can be generated from many packages with
 different output formats. There is also a “forecast helper” to get their
-outputs into the appropriate `forcast_ds` forms
+outputs into the appropriate `foreast_ds` forms
 
 | Function | Description |
 |:---|:---|
@@ -235,7 +234,7 @@ fg_get_aes("lines",n_max=2)
 #> 1:    lines      D01 color black        all Low cardinality line colors
 #> 2:    lines      D02 color   red        all Low cardinality line colors
 fg_update_line_colors( rev(RColorBrewer::brewer.pal(8,"GnBu"))[1:2] )
-#> Saved all aesthetic updates to C:\Users\DFH\AppData\Local/R/cache/R/FinanceGraphs/fg_aes.RD
+#> Saved aesthetic updates to C:\Users\DFH\AppData\Local/R/cache/R/FinanceGraphs/fg_aes.RD
 fg_get_aes("lines",n_max=3)
 #>    category variable  type   value const used                     helpstr
 #> 1:    lines      D01 color #08589E        all Low cardinality line colors
@@ -257,8 +256,8 @@ fg_update_dates_of_interest(newdoi)
 #> NULL
 tail(fg_get_dates_of_interest("fedmoves"),2)  |> data.frame()
 #>   category eventid eventid2   DT_ENTRY END_DT_ENTRY color strokePattern  loc
-#> 1 fedmoves   F:-50     <NA> 2026-06-16   2026-06-16  <NA>          <NA> <NA>
-#> 2 fedmoves   F:+25     rt:7 2026-09-16   2026-09-16  <NA>          <NA> <NA>
+#> 1 fedmoves   F:-25  rt:3.75 2025-12-10   2025-12-10  <NA>          <NA> <NA>
+#> 2 fedmoves   F:-50     <NA> 2026-06-16   2026-06-16  <NA>          <NA> <NA>
 fg_reset_to_default_state("all")
 #> Removing dates file and reverting to defaults of package
 #> Removing Aesthetics file and reverting to defaults of package
@@ -330,7 +329,7 @@ highlighting.](reference/figures/README-Scatter1-1.png) One important
 feature of the static plots in this package to note is that they include
 options for switching the colors of large numbers of groups or points
 from discrete values to continuous values from the
-[RColorBrewer](https://colorbrewer2.org/) package.
+[RColorBrewer](https://colorbrewer2.org) package.
 
 [`fg_scatplot()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_scatplot.md)
 does not require dates in the input data, and can be useful for
@@ -462,52 +461,3 @@ fg_eventStudy(yc_CMSUST,dtset,output="scatter",nbd_back=5,nbd_fwd=6,
 
 ![Scatter plot of moves before and after Fed Rate
 Cuts](reference/figures/README-EventStudies2-1.png)
-
-## Retracement Graphs (New 12/2026)
-
-What’s lagged? What’s outperformed? A retracement graph easily
-identifies outliers when they are generally correlated to each other.
-Given a set of assets and a time frame that identifies (e.g.) a peak and
-a trough in markets, the idea is to see what the range of each asset was
-from the start of the period until now. Starting with the relative
-returns from a start date, and end date, and a subsequent date, the
-[`fg_retracegraph()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_retracegraph.md)
-function will plot those **and** a fraction that shows where the current
-level is as a percentage of the ranges. Taking individual ranges for
-each asset automatically controls for relative variances and wildly
-different base levels.
-
-There are several options for visualizing these returns, but the
-prototypical one is to create a bar graph with the worst and best
-returns (per asset) from a starting point and place the current level
-within that interval. This concept can be applied to any time series
-(including rates or spreads using the `denomninator="nom"` option).
-Applying the concept to FX (example), one can identify a large rally in
-the COP during the first three quarters of 2023, with the currency
-bouncing off a low on 2022-11-22 and putting in a peak on 2023-09-25.
-For a comparative analysis a year after that fact, we can plot returns
-for that and other currencies relative to the low (starting point) for
-the worst levels, the best levels and current levels. We can also add in
-arrows for the movement between those dates for each asset, as well as a
-**retracement percentage**, which is the percentile of the current level
-relative to the extremes.
-
-``` r
-
-fg_retracegraph(nomfxdta,"2022-11-22::2023-09-25",plottype="all,explain,dates,retracevalues,",sorton="retrace",lastdate="2024-08-04",
-                title="FX",denominator="start")
-```
-
-![FX Retracement](reference/figures/README-Retracement-1.png)
-
-The graph easily shows us that the COP is still the outperformer, while
-the BRL (up to that analysis date of 2024-08-04) has severely lagged.
-Details are in the documentation for the function. There are several
-options that add annotations to help understand the graph.
-
-# LLM Integration
-
-Skills files are now included in the `inst\skills\FinanceGraphs-usage`
-directory under the local FinanceGraphs installation. They were created
-with `arthurgailes/r-package-skills` and edited to enhance clarity and
-accuracy.
