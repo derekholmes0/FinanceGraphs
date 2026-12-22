@@ -10,7 +10,7 @@
   [`fg_ts_to_drawdowns()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_ts_to_drawdowns.md)
   and
   [`fg_drawdowns_to_events()`](https://derekholmes0.github.io/FinanceGraphs/reference/fg_drawdowns_to_events.md)
-- Added `skills.md` and refernce files for LLM integeration
+- Added `skills.md` and reference files for LLM integration
 
 ### Bug fixes
 
