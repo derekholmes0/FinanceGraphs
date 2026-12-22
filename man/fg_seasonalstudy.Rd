@@ -29,7 +29,7 @@ fg_seasonalstudy(
 \item{indta}{A data.frame with at least one date column and a numeric column with the name given by \code{yvar}}
 
 \item{seasonaltype}{(default: \code{"yr"}) A string denoting the periodicity of the analysis, must be in one of
-\code{c("yr","qtr","mo","wk","IMMroll","optmo","optqtr")}.  Not used if \code{seasonaldateset} is specified instead}
+\code{c("yr","qtr","mo","wk","immroll","optmo","optqtr")}.  Not used if \code{seasonaldateset} is specified instead}
 
 \item{seasonaldateset}{(default:NULL) An optional dataset with two columns: A Date column defining each period, and possibly a character
 variable with a period identifier.}

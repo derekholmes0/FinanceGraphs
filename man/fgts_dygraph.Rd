@@ -130,7 +130,7 @@ Colors and label placement can be customized as necessary.
 }\tabular{ll}{
    \verb{<type>} \tab description \cr
    \verb{"optex,mo} | \verb{qtr"} \tab Monthly and/or quarterly equity option expiration dates. \cr
-   \code{"roll"} \tab IMM CDS roll dates \cr
+   \code{"roll"} \tab IMM CDS roll dates (Aliases: \verb{"immroll","rolldates"}) \cr
    \code{"daysfromroll"} \tab Dates with same number of days to the next roll as last date plotted \cr
    \verb{"doq","doy","bdoy"} \tab Dates with same day in quarter, in year, or business day of year to the last day plotted \cr
 }

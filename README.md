@@ -458,3 +458,10 @@ The graph easily shows us that the COP is still the outperformer, while
 the BRL (up to that analysis date of 2024-08-04) has severely lagged.
 Details are in the documentation for the function. There are several
 options that add annotations to help understand the graph.
+
+# LLM Integration
+
+Skills files are now included in the `inst\skills\FinanceGraphs-usage`
+directory under the local FinanceGraphs installation. They were created
+with `arthurgailes/r-package-skills` and edited to enhance clarity and
+accuracy.

@@ -110,7 +110,7 @@ fg_tsboxplot<-function(indt,title="",xlab="",ylab="",
   if(length(s(hilightcats))>0) {
     hilightcolor <- fg_get_aesstring("boxplotcat")
     labelcol <- "xlabel"
-    labelcolordf <- dtm[,.N,,by=.(variable)][,let(labcolor="black")]
+    labelcolordf <- dtm[,.SD[1],by=.(variable)][,let(labcolor="black")]
     labelcolordf <- labelcolordf[data.table(variable=s(hilightcats)),labcolor:=hilightcolor,on=.(variable)]
     dtm <- dtm[,let(xlabel=variable)] # FOr future expansion if I actually change the text, like before
    }  # COuld combine the two and not get fancy
@@ -193,6 +193,12 @@ fg_tsboxplot<-function(indt,title="",xlab="",ylab="",
     # Legends
     g1 <- g1+labs(title=title, caption=paste(titadd,collapse="\n"), x=xlab,y=ylab)
     g1 <- g1+fg_current_theme()
+    if( labelcol=="xlabel") {  # Gymnastics to avoid ggtext/markdown fixes
+      g1 <- g1 + geom_text(data=labelcolordf, aes(x=variable,y=-Inf,label=as.character(variable),color=I(labcolor)),
+                           angle = 90, hjust = 1.15, vjust = 0.5,size = 8.8 / ggplot2::.pt,inherit.aes=FALSE)
+      g1 <- g1 + coord_cartesian(clip = "off")
+      g1 <- g1 + theme(axis.text.x = ggplot2::element_text(angle = 90, hjust = 1, size = 8.8, colour = "transparent"))
+    }
     if(nchar(facetform)>0) {
         g1 <- g1+facet_grid(facetform,drop=TRUE,scales="free",space="free")
         g1 <- g1+theme(strip.text.y = element_text(size=11,color="black", face="bold"),
@@ -202,11 +208,6 @@ fg_tsboxplot<-function(indt,title="",xlab="",ylab="",
         dmn <- dtm[,.(vmn=mean(value,na.rm=T)),by=.(histcat)]
         g1 <- g1+geom_hline(aes(yintercept=vmn),data=dtm[,.(vmn=mean(value,na.rm=T))],
                             color=fg_get_aesstring("boxplotlast"), linewidth=1.5)
-    }
-    if( labelcol=="xlabel") {
-      labmap <- setNames(labelcolordf$labcolor,labelcolordf$variable)
-      g1 <- g1 + scale_x_discrete(labels=\(x) paste0("<span style='color:",labmap[x],"'>",x,"</span>"))
-      g1 <- g1 + theme(axis.text.x = ggtext::element_markdown())
     }
     if(flip==TRUE) {
       g1 <- g1+coord_flip(ylim = ycoord)

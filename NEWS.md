@@ -1,9 +1,10 @@
-# FinanceGraphs 0.9.3
+# FinanceGraphs 0.9.4
 
 ## New Functionality
 
 * New graph type `fg_retracegraph()`
 * Added new helper functions `fg_ts_to_drawdowns()` and `fg_drawdowns_to_events()`
+* Added `skills.md` and refernce files for LLM integeration
 
 ## Bug fixes
 
